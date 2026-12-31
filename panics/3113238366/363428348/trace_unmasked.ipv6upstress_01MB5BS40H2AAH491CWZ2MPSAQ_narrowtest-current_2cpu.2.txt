@@ -1,0 +1,60 @@
+panic: page fault
+#0  sched_ule_switch (td=0xffffffff81ac2800 <thread0_st>, 
+    flags=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/sched_ule.c:2494
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        cpuid = <optimized out>
+        tdq = <optimized out>
+        ts = 0xffffffff81ac2f30 <thread0_st+1840>
+        preempted = <optimized out>
+        mtx = 0xffffffff81e16148 <sleepq_chains+52168>
+        srqflag = <optimized out>
+        newtd = 0xfffff800049d5000
+        pickcpu = <optimized out>
+#1  0xffffffff80c6d3d2 in mi_switch (flags=flags@entry=259)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_synch.c:526
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        td = 0xffffffff81ac2800 <thread0_st>
+        new_switchtime = <optimized out>
+        runtime = <optimized out>
+#2  0xffffffff80cc2da9 in sleepq_switch (wchan=0xffffffff82d4dff0, 
+    pri=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_sleepqueue.c:608
+        td = 0xffffffff81ac2800 <thread0_st>
+        rtc_changed = <optimized out>
+        sq = <optimized out>
+        sc = <optimized out>
+#3  0xffffffff80cc2c7c in sleepq_wait (wchan=<unavailable>, pri=<unavailable>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_sleepqueue.c:659
+        td = <optimized out>
+#4  0xffffffff80c6c8f1 in _sleep (ident=ident@entry=0xffffffff82d4dff0, 
+    lock=lock@entry=0x0, priority=priority@entry=1024, 
+    wmesg=0xffffffff8143a0ed "-", sbt=sbt@entry=0, pr=pr@entry=0, flags=256)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_synch.c:222
+        Giant__wf = 0x7095066e033 <error: Cannot access memory at address 0x7095066e033>
+        Giant__wl = 112
+        _giantcnt = 0
+        sw_out_tv = {tv_sec = -2120212008, tv_nsec = 0}
+        lock_witness__wf = 0x297 <error: Cannot access memory at address 0x297>
+        lock_witness__wl = -606697188
+        td = 0xffffffff81ac2800 <thread0_st>
+        class = 0x0
+        catch = 0
+        pri = <unavailable>
+        sleepq_flags = <optimized out>
+        lock_state = 18446744073709551615
+        rval = <optimized out>
+#5  0xffffffff80bd38b3 in mi_startup ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/init_main.c:349
+        last = 268435455
+        verbose = 0
+        sip = 0x0
+#6  0xffffffff803a2023 in btext ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/amd64/locore.S:86
+No locals.

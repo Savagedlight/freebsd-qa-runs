@@ -1,0 +1,8 @@
+panic: page fault
+#0   sched_ule_switch  /usr/src/sys/kern/sched_ule.c:2494
+#1   mi_switch  /usr/src/sys/kern/kern_synch.c:526
+#2   sleepq_switch  /usr/src/sys/kern/subr_sleepqueue.c:608
+#3   sleepq_wait  /usr/src/sys/kern/subr_sleepqueue.c:659
+#4   _sleep  /usr/src/sys/kern/kern_synch.c:222
+#5   mi_startup  /usr/src/sys/kern/init_main.c:349
+#6   btext  /usr/src/sys/amd64/amd64/locore.S:86

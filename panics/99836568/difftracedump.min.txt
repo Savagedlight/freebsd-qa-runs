@@ -1,0 +1,4 @@
+1: 3842420551/trace.txt
+2: 541887136/trace.txt
+
+#8  in6_unlink_ifa  /usr/src/sys/netinet6/in6.c:{1:1510|2:1520}

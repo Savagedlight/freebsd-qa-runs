@@ -1,0 +1,23 @@
+#0   __curthread  /usr/src/sys/amd64/include/pcpu_aux.h
+#1   doadump  /usr/src/sys/kern/kern_shutdown.c
+#2   kern_reboot  /usr/src/sys/kern/kern_shutdown.c
+#3   vpanic  /usr/src/sys/kern/kern_shutdown.c
+#4   panic  /usr/src/sys/kern/kern_shutdown.c
+#5   nd6_prefix_del  /usr/src/sys/netinet6/nd6_rtr.c
+#6   nd6_purge  /usr/src/sys/netinet6/nd6.c
+#7   _in6_ifdetach  /usr/src/sys/netinet6/in6_ifattach.c
+#8   in6_ifdeparture  /usr/src/sys/netinet6/in6_ifattach.c
+#9   if_detach_internal  /usr/src/sys/net/if.c
+#10  if_detach  /usr/src/sys/net/if.c
+#11  lo_clone_destroy  /usr/src/sys/net/if_loop.c
+#12  if_clone_destroyif_flags  /usr/src/sys/net/if_clone.c
+#13  if_clone_destroyif  /usr/src/sys/net/if_clone.c
+#14  if_clone_destroy  /usr/src/sys/net/if_clone.c
+#15  ifioctl  /usr/src/sys/net/if.c
+#16  fo_ioctl  /usr/src/sys/sys/file.h
+#17  kern_ioctl  /usr/src/sys/kern/sys_generic.c
+#18  user_ioctl  /usr/src/sys/kern/sys_generic.c
+#19  syscallenter  /usr/src/sys/kern/subr_syscall.c
+#20  amd64_syscall  /usr/src/sys/amd64/amd64/trap.c
+#21  <signal handler called>
+#22  ??

@@ -1,0 +1,41 @@
+2437238077  223 VMs in 73 runs  2026-12-30 21:38 .. 2026-12-31 07:56
+    prefix ADDR has referencing addresses
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (223 VMs)
+
+3842420551  40 VMs in 33 runs  2026-12-30 21:46 .. 2026-12-31 07:56
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (40 VMs)
+
+899540976  10 VMs in 9 runs  2026-12-30 22:03 .. 2026-12-31 05:41
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (10 VMs)
+
+3236542586  9 VMs in 8 runs  2026-12-30 22:46 .. 2026-12-31 06:06
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (9 VMs)
+
+541887136  4 VMs in 4 runs  2026-12-30 23:46 .. 2026-12-31 07:56
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (4 VMs)
+
+3286873910  2 VMs in 2 runs  2026-12-31 04:49 .. 2026-12-31 04:58
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (2 VMs)
+
+2233360088  1 VM in 1 run  2026-12-31 07:48 .. 2026-12-31 07:48
+    general protection fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (1 VM)
+
+1562764144  1 VM in 1 run  2026-12-31 07:31 .. 2026-12-31 07:31
+    /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1455: in6_purgeaddr: Bad link elm ADDR next->prev != elm
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (1 VM)
+
+1967227901  1 VM in 1 run  2026-12-31 07:23 .. 2026-12-31 07:23
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (1 VM)
+
+363428348  1 VM in 1 run  2026-12-31 06:14 .. 2026-12-31 06:14
+    page fault
+    kernel FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026 (1 VM)
+
+292 VMs in 73 runs: 292 with a numbered panic

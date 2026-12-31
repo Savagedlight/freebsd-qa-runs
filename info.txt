@@ -1,0 +1,7 @@
+written  2026-12-31 14:58:16 +0000
+host     qa.venus.hl.brkg.me
+command  qa query panics ipv6upstress --export freebsd-qa-runs/panics --post /usr/local/share/difftracedump/qa-export-diff
+panic 3236542586: the dumps of 4 more VMs left out (--all)
+panic 2437238077: the dumps of 218 more VMs left out (--all)
+panic 899540976: the dumps of 5 more VMs left out (--all)
+panic 3842420551: the dumps of 35 more VMs left out (--all)

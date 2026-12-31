@@ -1,0 +1,170 @@
+panic: page fault
+#0  __curthread ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/include/pcpu_aux.h:57
+        td = <optimized out>
+#1  doadump (textdump=textdump@entry=1)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_shutdown.c:399
+        error = 0
+        coredump = <optimized out>
+#2  0xffffffff80c5f617 in kern_reboot (howto=260)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_shutdown.c:519
+        once = 0
+        __pc = 0x0
+#3  0xffffffff80c5fb2d in vpanic (fmt=<optimized out>, 
+    ap=ap@entry=0xfffffe005bde16f0)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_shutdown.c:974
+        buf = "page fault", '\000' <repeats 245 times>
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        other_cpus = {__bits = {2, 0 <repeats 15 times>}}
+        td = 0xfffff80033865000
+        bootopt = <unavailable>
+        newpanic = <optimized out>
+#4  0xffffffff80c5f973 in panic (fmt=<unavailable>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_shutdown.c:887
+        ap = {{gp_offset = 16, fp_offset = 48, 
+            overflow_arg_area = 0xfffffe005bde1720, 
+            reg_save_area = 0xfffffe005bde16c0}}
+#5  0xffffffff811fc1e9 in trap_fatal (frame=<optimized out>, 
+    eva=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/amd64/trap.c:1045
+        type = <optimized out>
+        handled = <optimized out>
+#6  0xffffffff811fc1e9 in trap_pfault (frame=0xfffffe005bde1790, 
+    usermode=false, signo=<optimized out>, ucode=<optimized out>)
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        td = <optimized out>
+        p = <optimized out>
+        eva = 224
+        map = <optimized out>
+        ftype = <optimized out>
+        rv = <optimized out>
+#7  <signal handler called>
+No locals.
+#8  0xffffffff80ead7b3 in in6_unlink_ifa (ia=ia@entry=0xfffff8001b429d80, 
+    ifp=ifp@entry=0xfffff8001b385400)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1520
+        curelm = 0x0
+        ip6buf = "(\241V_\000\376\377\377\227\002\000\000\000\000\000\000(\241V_\000\376\377\377\264\235B\033\000\370\377\377ya\266\323/yKP\200\235B\033\000\370"
+        remove_lle = <optimized out>
+#9  0xffffffff80eadd2b in in6_purgeaddr (ifa=ifa@entry=0xfffff8001b429d80)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1470
+        ifp = 0xfffff8001b385400
+        ia = 0xfffff8001b429d80
+        error = <optimized out>
+        imm = <optimized out>
+#10 0xffffffff80eabf66 in in6_purgeifaddr (
+    ia=0xffffffff81ea1be8 <in6_ifaddr_lock>, ia@entry=0xfffff8001b429d80)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1493
+        pr = 0x0
+#11 0xffffffff80daecd8 in if_purgeaddrs (ifp=ifp@entry=0xfffff8001b385400)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if.c:994
+        et = {et_link = {tqe_next = 0xffffffffffffffff, 
+            tqe_prev = 0xffffffffffffffff}, et_td = 0xdeadbeef, et_section = {
+            bucket = 0}, et_old_priority = 115 's'}
+        ifa = 0xfffff8001b429d80
+#12 0xffffffff80daf3f0 in if_detach_internal (
+    ifp=ifp@entry=0xfffff8001b385400, vmove=false)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if.c:1144
+        shutdown = false
+        ifa = <optimized out>
+#13 0xffffffff80daef74 in if_detach (ifp=ifp@entry=0xfffff8001b385400)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if.c:1053
+        saved_vnet = 0xfffff800030aaec0
+        found = false
+#14 0xffffffff80dbe201 in lo_clone_destroy (ifc=<optimized out>, 
+    ifp=0xfffff8001b385400, flags=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if_loop.c:104
+No locals.
+#15 0xffffffff80db8a5c in if_clone_destroyif_flags (
+    ifc=ifc@entry=0xfffff800031c3a00, ifp=ifp@entry=0xfffff8001b385400, 
+    flags=flags@entry=0)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if_clone.c:465
+        saved_vnet = 0xfffff800030aaec0
+        unit = 1
+        err = <optimized out>
+#16 0xffffffff80db88ce in if_clone_destroyif (ifc=0xfffff800031c3a00, 
+    ifp=0xfffff8001b385400)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if_clone.c:481
+        err = <optimized out>
+#17 if_clone_destroy (name=name@entry=0xfffffe005bde1d40 "lo1")
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if_clone.c:431
+        ifp = 0xfffff8001b385400
+        ifc = 0xfffff800031c3a00
+        err = <optimized out>
+#18 0xffffffff80db41a0 in ifioctl (so=<optimized out>, cmd=<optimized out>, 
+    data=0xfffffe005bde1d40 "lo1", td=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/net/if.c:3127
+        thunk = {ifc = {ifc_len = 0, ifc_ifcu = {
+              ifcu_buf = 0xffffffff8137b8cc "/usr/local/poudriere/jails/16current/usr/src/sys/netinet/in_pcb.c", ifcu_req = 0xffffffff8137b8cc}}, ifd = {
+            ifd_name = "\000\000\000\000\000\000\000\0007\201\377\377\377\377", ifd_cmd = 18446741876227578992, ifd_len = 18446744071575542590, 
+            ifd_data = 0xffffffff81e67598 <w_locklistdata+242088>}, ifgr = {
+            ifgr_name = "\000\000\000\000\000\000\000\0007\201\377\377\377\377", ifgr_len = 1541282928, ifgr_ifgru = {
+              ifgru_group = ">\233\377\377\377\377\230u\346\201\377\377\377\377", ifgru_groups = 0xffffffff80cd9b3e <witness_assert+46>}}, ifmr = {
+            ifm_name = "\000\000\000\000\000\000\000\0007\201\377\377\377\377", ifm_current = 1541282928, ifm_mask = -512, ifm_status = -2134009026, 
+            ifm_active = -1, ifm_count = -2115603048, ifm_ulist = 0x297}}
+        saved_vnet = 0x0
+        saved_cmd = 2149607801
+        ifmr32 = 0xfffffe005bde1d40
+        ifc32 = 0xfffffe005bde1d40
+        ifd32 = 0xfffffe005bde1d40
+        ifgr32 = 0xfffffe005bde1d40
+        error = 0
+        ifp = <optimized out>
+        oif_flags = <optimized out>
+        ifr = <optimized out>
+        shutdown = <optimized out>
+#19 0xffffffff80cdf19d in fo_ioctl (fp=0xfffff80006b04500, com=2149607801, 
+    data=0xfffffe005bde1d40, active_cred=0x0, td=0xfffff80033865000)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/sys/file.h:391
+No locals.
+#20 kern_ioctl (td=td@entry=0xfffff80033865000, fd=fd@entry=4, 
+    com=com@entry=2149607801, data=data@entry=0xfffffe005bde1d40 "lo1")
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/sys_generic.c:879
+        tmp = -1
+        fdp = 0xfffffe005f3db0c0
+        locked = 0
+        fp = 0xfffff80006b04500
+        error = <optimized out>
+        f_flag = 0
+#21 0xffffffff80cdee62 in user_ioctl (td=0xfffff80033865000, fd=4, 
+    ucom=2149607801, udata=0x110f1f0a1720, datap=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/sys_generic.c:784
+        smalldata = "lo1", '\000' <repeats 29 times>, "ya\266\323/yKP\000\000\000\000\000\000\000\000ya\266\323/yKP\000P\2063\000\370\377\377\000\000\000\000\000\000\000\000\000\240\nI\000\376\377\377\000\240\nI\000\376\377\3770E\254\201\377\377\377\377\360\035\336[\000\376\377\377\377\377\377\377\000E\260\006\000\370\377\377\000\020\000\370\377\377"
+        arg = 3239788
+        com = 2149607801
+        size = 32
+        data = 0xfffffe005bde1d40 "lo1"
+        error = <optimized out>
+#22 0xffffffff811fcabc in syscallenter (td=0xfffff80033865000)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/amd64/../../kern/subr_syscall.c:193
+        se = 0xffffffff81ac3fd0 <sysent+1728>
+        p = 0xfffffe00490aa000
+        sa = 0xfffff80033865418
+        error = <optimized out>
+        sy_thr_static = <optimized out>
+        traced = <optimized out>
+#23 amd64_syscall (td=0xfffff80033865000, traced=0)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/amd64/trap.c:1292
+        ksi = {ksi_link = {tqe_next = 0xfffffe00490aa000, 
+            tqe_prev = 0xfffffe005bde1f40}, ksi_info = {si_signo = 1541283456, 
+            si_errno = -512, si_code = -2134066743, si_pid = -1, 
+            si_uid = 864441680, si_status = -2048, 
+            si_addr = 0xfffffe005bde2000, si_value = {sival_int = -743022215, 
+              sival_ptr = 0x504b792fd3b66179, sigval_int = -743022215, 
+              sigval_ptr = 0x504b792fd3b66179}, _reason = {_fault = {
+                _trapno = 864440320}, _timer = {_timerid = 864440320, 
+                _overrun = -2048}, _mesgq = {_mqd = 864440320}, _poll = {
+                _band = -8795228581888}, _capsicum = {_syscall = 864440320}, 
+              __spare__ = {__spare1__ = -8795228581888, __spare2__ = {
+                  1225433088, -512, -743022215, 1347123503, 864440320, -2048, 
+                  12}}}}, ksi_flags = 1541283632, 
+          ksi_sigq = 0xffffffff811fb94b <trap+1499>}
+#24 <signal handler called>
+No locals.
+#25 0x0000110f26658dba in ?? ()
+No symbol table info available.
+Backtrace stopped: Cannot access memory at address 0x110f1f0a1718

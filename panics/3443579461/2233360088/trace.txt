@@ -1,0 +1,28 @@
+panic: general protection fault
+#0   __curthread  /usr/src/sys/amd64/include/pcpu_aux.h:57
+#1   doadump  /usr/src/sys/kern/kern_shutdown.c:399
+#2   kern_reboot  /usr/src/sys/kern/kern_shutdown.c:519
+#3   vpanic  /usr/src/sys/kern/kern_shutdown.c:974
+#4   panic  /usr/src/sys/kern/kern_shutdown.c:887
+#5   trap_fatal  /usr/src/sys/amd64/amd64/trap.c:1045
+#6   <signal handler called>
+#7   in6ifa_ifpforlinklocal  /usr/src/sys/netinet6/in6.c:1657
+#8   nd6_prefix_onlink  /usr/src/sys/netinet6/nd6_rtr.c:2121
+#9   nd6_prefix_offlink  /usr/src/sys/netinet6/nd6_rtr.c:2210
+#10  nd6_prefix_del  /usr/src/sys/netinet6/nd6_rtr.c:1480
+#11  in6_purgeifaddr  /usr/src/sys/netinet6/in6.c:1498
+#12  if_purgeaddrs  /usr/src/sys/net/if.c:994
+#13  if_detach_internal  /usr/src/sys/net/if.c:1144
+#14  if_detach  /usr/src/sys/net/if.c:1053
+#15  lo_clone_destroy  /usr/src/sys/net/if_loop.c:104
+#16  if_clone_destroyif_flags  /usr/src/sys/net/if_clone.c:465
+#17  if_clone_destroyif  /usr/src/sys/net/if_clone.c:481
+#18  if_clone_destroy  /usr/src/sys/net/if_clone.c:431
+#19  ifioctl  /usr/src/sys/net/if.c:3127
+#20  fo_ioctl  /usr/src/sys/sys/file.h:391
+#21  kern_ioctl  /usr/src/sys/kern/sys_generic.c:879
+#22  user_ioctl  /usr/src/sys/kern/sys_generic.c:784
+#23  syscallenter  /usr/src/sys/kern/subr_syscall.c:193
+#24  amd64_syscall  /usr/src/sys/amd64/amd64/trap.c:1292
+#25  <signal handler called>
+#26  ??

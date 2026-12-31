@@ -1,0 +1,23 @@
+panic: /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1455: in6_purgeaddr: Bad link elm ADDR next->prev != elm
+#0   __curthread  /usr/src/sys/amd64/include/pcpu_aux.h:57
+#1   doadump  /usr/src/sys/kern/kern_shutdown.c:399
+#2   kern_reboot  /usr/src/sys/kern/kern_shutdown.c:519
+#3   vpanic  /usr/src/sys/kern/kern_shutdown.c:974
+#4   panic  /usr/src/sys/kern/kern_shutdown.c:887
+#5   in6_purgeaddr  /usr/src/sys/netinet6/in6.c:1455
+#6   in6_purgeifaddr  /usr/src/sys/netinet6/in6.c:1493
+#7   if_purgeaddrs  /usr/src/sys/net/if.c:994
+#8   if_detach_internal  /usr/src/sys/net/if.c:1144
+#9   if_detach  /usr/src/sys/net/if.c:1053
+#10  lo_clone_destroy  /usr/src/sys/net/if_loop.c:104
+#11  if_clone_destroyif_flags  /usr/src/sys/net/if_clone.c:465
+#12  if_clone_destroyif  /usr/src/sys/net/if_clone.c:481
+#13  if_clone_destroy  /usr/src/sys/net/if_clone.c:431
+#14  ifioctl  /usr/src/sys/net/if.c:3127
+#15  fo_ioctl  /usr/src/sys/sys/file.h:391
+#16  kern_ioctl  /usr/src/sys/kern/sys_generic.c:879
+#17  user_ioctl  /usr/src/sys/kern/sys_generic.c:784
+#18  syscallenter  /usr/src/sys/kern/subr_syscall.c:193
+#19  amd64_syscall  /usr/src/sys/amd64/amd64/trap.c:1292
+#20  <signal handler called>
+#21  ??

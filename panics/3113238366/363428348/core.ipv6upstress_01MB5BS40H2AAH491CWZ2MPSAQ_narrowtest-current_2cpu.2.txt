@@ -1,0 +1,1795 @@
+qa-inspect dumped core - see /var/crash/vmcore.0
+
+Thu Dec 31 06:16:49 UTC 2026
+
+FreeBSD qa-inspect 16.0-CURRENT FreeBSD 16.0-CURRENT #0 main-cf678cafceed: Sat Dec 26 02:30:27 UTC 2026     root@build:/usr/obj/usr/local/poudriere/jails/16current/usr/src/amd64.amd64/sys/GENERIC  amd64
+
+panic: page fault
+
+Reading symbols from /boot/kernel/kernel...
+Reading symbols from /usr/lib/debug//boot/kernel/kernel.debug...
+Reading symbols from /boot/kernel/zfs.ko...
+Reading symbols from /usr/lib/debug//boot/kernel/zfs.ko.debug...
+Reading symbols from /boot/kernel/virtio_console.ko...
+Reading symbols from /usr/lib/debug//boot/kernel/virtio_console.ko.debug...
+Reading symbols from /boot/kernel/virtio_random.ko...
+Reading symbols from /usr/lib/debug//boot/kernel/virtio_random.ko.debug...
+sched_ule_switch (td=0xffffffff81ac2800 <thread0_st>, flags=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/sched_ule.c:2494
+warning: 2494	/usr/local/poudriere/jails/16current/usr/src/sys/kern/sched_ule.c: No such file or directory
+(kgdb) #0  sched_ule_switch (td=0xffffffff81ac2800 <thread0_st>, 
+    flags=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/sched_ule.c:2494
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        cpuid = <optimized out>
+        tdq = <optimized out>
+        ts = 0xffffffff81ac2f30 <thread0_st+1840>
+        preempted = <optimized out>
+        mtx = 0xffffffff81e16148 <sleepq_chains+52168>
+        srqflag = <optimized out>
+        newtd = 0xfffff800049d5000
+        pickcpu = <optimized out>
+#1  0xffffffff80c6d3d2 in mi_switch (flags=flags@entry=259)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_synch.c:526
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        __pc = 0x0
+        td = 0xffffffff81ac2800 <thread0_st>
+        new_switchtime = <optimized out>
+        runtime = <optimized out>
+#2  0xffffffff80cc2da9 in sleepq_switch (wchan=0xffffffff82d4dff0, 
+    pri=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_sleepqueue.c:608
+        td = 0xffffffff81ac2800 <thread0_st>
+        rtc_changed = <optimized out>
+        sq = <optimized out>
+        sc = <optimized out>
+#3  0xffffffff80cc2c7c in sleepq_wait (wchan=<unavailable>, pri=<unavailable>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_sleepqueue.c:659
+        td = <optimized out>
+#4  0xffffffff80c6c8f1 in _sleep (ident=ident@entry=0xffffffff82d4dff0, 
+    lock=lock@entry=0x0, priority=priority@entry=1024, 
+    wmesg=0xffffffff8143a0ed "-", sbt=sbt@entry=0, pr=pr@entry=0, flags=256)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_synch.c:222
+        Giant__wf = 0x7095066e033 <error: Cannot access memory at address 0x7095066e033>
+        Giant__wl = 112
+        _giantcnt = 0
+        sw_out_tv = {tv_sec = -2120212008, tv_nsec = 0}
+        lock_witness__wf = 0x297 <error: Cannot access memory at address 0x297>
+        lock_witness__wl = -606697188
+        td = 0xffffffff81ac2800 <thread0_st>
+        class = 0x0
+        catch = 0
+        pri = <unavailable>
+        sleepq_flags = <optimized out>
+        lock_state = 18446744073709551615
+        rval = <optimized out>
+#5  0xffffffff80bd38b3 in mi_startup ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/init_main.c:349
+        last = 268435455
+        verbose = 0
+        sip = 0x0
+#6  0xffffffff803a2023 in btext ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/amd64/amd64/locore.S:86
+No locals.
+(kgdb) Tracing command "kernel", '\000' <repeats 13 times> pid 0 tid 100020 (CPU 0)
+#0  cpustop_handler ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/x86/x86/mp_x86.c:1576
+#1  0xffffffff811bc5b8 in ipi_nmi_handler ()
+    at /usr/local/poudriere/jails/16current/usr/src/sys/x86/x86/mp_x86.c:1533
+#2  0xffffffff811b0f2f in nmi_handle_intr (frame=<unavailable>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/x86/x86/cpu_machdep.c:1118
+#3  <signal handler called>
+#4  lock_delay (la=la@entry=0xfffffe004b090d20)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_lock.c:124
+#5  0xffffffff80c35e18 in __mtx_lock_sleep (c=c@entry=0xfffff800036621c0, 
+    v=<optimized out>, opts=<optimized out>, opts@entry=0, 
+    file=file@entry=0xffffffff814a5b7b "/usr/local/poudriere/jails/16current/usr/src/sys/net/if.c", line=line@entry=3847)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_mutex.c:624
+#6  0xffffffff80c35c9d in __mtx_lock_flags (c=c@entry=0xfffff800036621c0, 
+    opts=opts@entry=0, 
+    file=0xffffffff814a5b7b "/usr/local/poudriere/jails/16current/usr/src/sys/net/if.c", line=line@entry=3847)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_mutex.c:300
+#7  0xffffffff80db4ef1 in if_delmulti_ifma_flags (ifma=0xfffff8002adb7d00, 
+    flags=1) at /usr/local/poudriere/jails/16current/usr/src/sys/net/if.c:3847
+#8  0xffffffff80eb91a2 in in6m_release (inm=0xfffff8000a921b00)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6_mcast.c:540
+#9  in6m_release_task (arg=<optimized out>, pending=<optimized out>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6_mcast.c:654
+#10 0xffffffff80cc923b in taskqueue_run_locked (
+    queue=queue@entry=0xfffff80003183400)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_taskqueue.c:542
+#11 0xffffffff80cca273 in taskqueue_thread_loop (
+    arg=arg@entry=0xffffffff81ea1a88 <taskqueue_in6m_free>)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/subr_taskqueue.c:870
+#12 0xffffffff80c0b134 in fork_exit (
+    callout=0xffffffff80cca1a0 <taskqueue_thread_loop>, 
+    arg=0xffffffff81ea1a88 <taskqueue_in6m_free>, frame=0xfffffe004b090f40)
+    at /usr/local/poudriere/jails/16current/usr/src/sys/kern/kern_fork.c:1262
+#13 <signal handler called>
+
+Traceback (most recent call last):
+  File "/usr/lib/debug/boot/kernel/gdb/acttrace.py", line 34, in invoke
+    raise gdb.error(f"failed to find GDB thread with TID {tid}")
+gdb.error: failed to find GDB thread with TID 100855
+Error occurred in Python: failed to find GDB thread with TID 100855
+(kgdb) 
+
+------------------------------------------------------------------------
+ps -axlww
+
+UID   PID  PPID C PRI NI   VSZ   RSS MWCHAN   STAT TT     TIME COMMAND
+  0     0     0 1 -15  0     0     0 -        DLs   -  0:02.23 [kernel]
+  0     1     0 1  59  0 15460  2784 wait     DLs   -  0:00.14 [init]
+  0     2     0 1 -54  0     0     0 -        WL    -  0:00.01 [clock]
+  0     3     0 1 -15  0     0     0 crypto_w DL    -  0:00.00 [crypto]
+  0     4     0 0 -15  0     0     0 -        DL    -  0:00.00 [cam]
+  0     5     0 0 -54  0     0     0 -        DL    -  0:00.00 [busdma]
+  0     6     0 1 -13  0     0     0 t->zthr_ DL    -  0:02.92 [zfskern]
+  0     7     0 0 -15  0     0     0 -        DL    -  0:00.02 [rand_harvestq]
+  0     8     0 1 -15  0     0     0 psleep   DL    -  0:00.01 [pagedaemon]
+  0     9     0 0 -15  0     0     0 psleep   DL    -  0:00.00 [vmdaemon]
+  0    10     0 1 -15  0     0     0 audit_wo DL    -  0:00.00 [audit]
+  0    11     0 0 199  0     0     0 -        RL    -  0:35.95 [idle]
+  0    12     0 1 -54  0     0     0 -        WL    -  0:01.16 [intr]
+  0    13     0 1 -13  0     0     0 -        DL    -  0:00.02 [geom]
+  0    14     0 1 -15  0     0     0 psleep   DL    -  0:00.00 [bufdaemon]
+  0    15     0 0 -15  0     0     0 vlruwt   DL    -  0:00.00 [vnlru]
+  0    16     0 0  -7  0     0     0 syncer   DL    -  0:00.00 [syncer]
+  0   855     1 0   1  0 16044  4848 select   Ds    -  0:00.66 [devd]
+  0  1178     1 0   0  0 14588  3520 kqread   DCs   -  0:00.19 [syslogd]
+  0  1181     1 0  59  0 14588  3432 select   D     -  0:00.00 [syslogd]
+  0  1182     1 1  59  0 14588  3404 select   Ds    -  0:00.00 [syslogd]
+  0  1339     1 0  59  0 14908  3340 wait     Ds    -  0:00.00 [sh]
+  0  1365  1339 0   0  0 14508  3088 kqread   DC    -  0:00.00 [tail]
+  0  1369     1 0  59  0 14444  3048 nanslp   Ds    -  0:00.00 [cron]
+  0  1373     1 0  59  0 14508  3028 select   D     -  0:00.00 [tail]
+  0  1414     1 1  59  0 25708 11320 select   Ds    -  0:00.00 [sshd]
+  0  1455     1 1  59  0 14908  3448 wait     D+    -  0:00.00 [sh]
+  0  1456  1455 0  59  0 14228  2676 nanslp   DC+   -  0:00.00 [sleep]
+  0  1457     1 1  59  0 14388  2956 piperd   DC+   -  0:00.00 [logger]
+  0  1462     1 1  59  0 14388  2916 select   Ds    -  0:00.00 [logger]
+  0  1471  1339 1  59  0 14228  2676 nanslp   DC    -  0:00.00 [sleep]
+  0  1472     1 0  59  0 14904  3632 wait     Ds    -  0:00.01 [login]
+  0  1473  1339 0   0  0 14508  3092 kqread   DC    -  0:00.00 [tail]
+  0  1474  1339 1  59  0 14908  3340 wait     D     -  0:00.00 [sh]
+  0  1476  1339 0  59  0 14908  3328 wait     D     -  0:00.01 [sh]
+  0  1477  1474 0  49  0 14908  3328 wait     D     -  0:00.04 [sh]
+  0  1483     1 0  59  0 14508  3036 select   D     -  0:00.00 [tail]
+  0  1491  1472 0  59  0 14908  3808 ttyin    D+    -  0:00.03 [sh]
+  0 12552  1476 1  59  0 21536 11336 wait     D     -  0:00.00 [kyua]
+  0 13079 12552 0  59  0 14908  3552 wait     Ds    -  0:00.00 [sh]
+  0 13098 13079 0  59  0 14908  3556 sigsusp  D     -  0:00.00 [sh]
+  0 13099 13079 0  59  0 14228  2676 nanslp   DC    -  0:00.00 [sleep]
+  0 14671  1477 1  49  0 14228  2680 nanslp   DC    -  0:00.00 [sleep]
+  0 15356 13098 0  59  0 14908  3548 wait     D     -  0:00.00 [sh]
+  0 15359 15356 1  59  0 15444  3976 -        R     -  0:00.00 [ifconfig]
+
+------------------------------------------------------------------------
+vmstat -s
+
+   268070 cpu context switches
+    13078 device interrupts
+     1055 software interrupts
+  1677300 traps
+  1397366 system calls
+       16 kernel threads created
+     5919  fork() calls
+     9399 vfork() calls
+       25 rfork() calls
+        0 swap pager pageins
+        0 swap pager pages paged in
+        0 swap pager pageouts
+        0 swap pager pages paged out
+      660 vnode pager pageins
+     4914 vnode pager pages paged in
+        0 vnode pager pageouts
+        0 vnode pager pages paged out
+        0 page daemon wakeups
+        0 pages examined by the page daemon
+        0 clean page reclamation shortfalls
+        0 pages reactivated by the page daemon
+   525589 copy-on-write faults
+      637 copy-on-write optimized faults
+  1025690 zero fill pages zeroed
+        0 zero fill pages prezeroed
+        0 intransit blocking page faults
+  1618018 total VM faults taken
+      502 page faults requiring I/O
+        0 pages affected by kernel thread creation
+   207101 pages affected by  fork()
+   328963 pages affected by vfork()
+      841 pages affected by rfork()
+  2101166 pages freed
+        0 pages freed by daemon
+        0 pages freed by exiting processes
+        0 pages active
+        0 pages inactive
+        0 pages in the laundry queue
+        0 pages wired down
+        0 virtual user pages wired down
+        0 permanently allocated pages
+        0 pages free
+        0 bytes per page
+        0 total name lookups
+          cache hits (0% pos + 0% neg) system 0% per-directory
+          deletions 0%, falsehits 0%, toolong 0%
+
+------------------------------------------------------------------------
+vmstat -m
+
+            Type  Use Memory Req Size(s)
+      CAM periph    4   896   18 16,32,64,128,256,1024
+       CAM queue    5  3120    9 16,32,1024
+   CAM dev queue    2   128    2 64
+         CAM SIM    2   256    2 128
+         CAM XPT   17  1024   22 32,128,512,1024,2048
+         CAM DEV    3  6144    4 2048
+         CAM CCB    0     0  141 2048
+        CAM path    4   128   24 32
+         scsi_cd    0     0   12 16
+     ddb_capture    1 65536    1 65536
+        acpiintr    1    64    1 64
+          acpica  497 48832 68682 16,32,64,128,256,384,2048
+        acpitask    1 229376    1 
+         acpisem   21  2688   21 128
+         acpidev   23  2944   23 128
+           evdev    4  4096    4 1024
+          kbdmux    5 28032    5 384,1024,2048,8192,16384
+         entropy    3    96   43 32,64,4096
+            UART   12  8256   12 16,1024
+          DEVFS3  138 35328  141 256
+          DEVFS1  107 109568  117 1024
+      DEVFS_RULE   61 21824   61 64,384
+           DEVFS   13   320   14 16,128
+          DEVFSP    0     0   14 64
+   NFSD srvcache    6 139264   12 4096,32768
+   NFSD V4client    2   512    4 256
+    NFSD lckfile    2   512    4 256
+    NFSD session    2  2048    4 1024
+       pfs_nodes   22  5632   22 256
+     pfs_vncache    1  8192    1 8192
+            GEOM  149 32496  987 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,32768,65536
+       raid_data    0     0  150 32,128,256
+          isadev    2    64    3 32
+     isofs_mount    0     0    1 256
+      isofs_node    0     0    3 256
+            cdev    2   512    2 256
+        filedesc    1  4096    1 4096
+         pwddesc   45  2880 15360 64
+           sigio    0     0    1 64
+        filecaps   20   640 6444 16,32,64
+         kdtrace  356 82496 20610 64,256
+            kenv   98 11952   98 16,32,64,128,8192
+          kqueue   54 10432 15373 64,256,512,2048
+       proc-args   70  2656 35364 16,32,64,128,256
+           hhook   12  4608   24 384
+         ithread  257 39904  257 32,128,256
+          prison   10  4352   14 16,32,4096
+          KTRACE  100 204800  100 2048
+          linker  246 4233680  287 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,32768
+           lockf   21  2368  191 64,128
+      loginclass    3   192    3 64
+          devbuf 2814 1663984 11191 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,65536
+            temp   17 49744 62222 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,65536
+          module  524 67072  524 128
+        mtx_pool    3 75776    3 2048,8192,65536
+             osd  131  2816 1072 16,32,64,128,256,384,512
+        pmchooks    1   128    1 128
+             pmc    1    64    1 64
+         session   11  1408   29 128
+            proc    3 16896    3 512,8192
+         subproc  110 209280 15425 384,4096
+            cred   28 10752 2178 384
+          plimit    9  3456  132 384
+         uidinfo    2  2176    2 128,2048
+          dumper    2   640    2 128,512
+          sysctl    0     0 14862 32,64
+       sysctloid 41451 2471456 42535 16,32,64,128
+       sysctltmp    0     0 17457 16,32,64,256,1024
+         tidhash    3 144384    3 1024,16384
+         callout    2 524288    2 
+            umtx 1584 202752 1584 128
+        p1003.1b    1    16    1 16
+             bus 1180 100720 5817 16,32,64,128,256,4096
+          bus-sc   45 163744 1954 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,32768,65536
+    counter_rate   26   832   52 32
+         devstat    8 16512    8 32,4096
+    eventhandler  150 12736  150 64,128
+      gtaskqueue   18 99824   18 16,32,256,32768
+            kobj  343 1404928  622 4096
+         Per-cpu    1    32    1 32
+            rman  161 20384  640 16,128
+            sbuf    0     0  381 16,32,64,128,256,512,2048,4096,32768
+          sglist    5 16448    5 64,4096
+       toponodes   10  2560   10 256
+       taskqueue  146 15840 13391 16,32,64,128,256
+          Unitno   30  1920 7018 32,64
+            vmem    4 144384    4 1024,4096,8192
+        ioctlops    0     0   78 256,384,1024
+          select   11  1408   37 128
+             iov    0     0 45342 16,64,128,256,384,512
+           selfd   24  1536 10826 64
+        procdesc    5  2560   25 512
+             msg    5 31104    5 384,2048,4096,8192,16384
+             sem    5 137728    5 512,2048,4096
+             shm    1 32768    1 32768
+             tty    8  8192    8 1024
+           shmfd    1  8192    1 8192
+          soname    4   112 21405 16,32,128
+             pcb   29 2818304 4464 256,8192,16384
+          biobuf    1   384    1 384
+        vfscache    3 525056    3 256,512
+        vfs_hash    1 262144    1 
+          vnodes    1   256    1 256
+   namei_tracker    0     0    8 32
+           mount  186  7328  468 16,32,64,128,256,1024
+          statfs    0     0    2 4096
+         VN POLL    2   256    2 128
+     vnodemarker    3  1536    6 512
+  chacha20random    1   384    1 384
+            zlib    0     0    4 8192
+             BPF    2   256 1740 128
+           ifnet    7  6272 1743 16,128,1024
+          ifaddr   30 20480 7738 32,128,256,384,1024,2048,4096
+     ether_multi   36  2864 6774 16,32,128
+           clone   13  3328   25 256
+         lltable   16  4096 6964 256
+            pfil   14  1792   20 128
+           nhops   12  1536   24 128
+        routetbl   57 16704 25089 32,64,128,256,384,512,1024,2048
+            vnet    2   128    4 64
+       vnet_data    3 344064    5 
+  vnet_data_free    1    32    1 32
+            igmp    4   512 1741 128
+        in_multi    1   256  751 256
+encap_export_host    8   448    8 32,64
+        IP reass    2 262144    4 
+          CC Mem    2   256    2 128
+      tfo_ccache    2 262144    4 
+       hostcache    2 65536    4 32768
+         tcpfunc    1    64    1 64
+        syncache    2 139264    4 
+       in6_multi   35  4704 5544 32,256
+          ip6ndp    1   256   91 256
+     inpcbpolicy    5   160 9626 32
+        secasvar    2  2048    4 1024
+          sahead    2  2048    4 1024
+     ipsecpolicy    2  2048    4 1024
+       ipsec-saq    4  4096    8 1024
+         netlink    1   128 20365 128,256,2048,4096
+     lkpikmalloc    8   464    9 16,64,256
+          crypto    4   640    4 64,256
+   audit_evclass  245  7840  308 32
+         pagedep    2 65792    7 256,65536
+        inodedep    4 263296   70 384
+       bmsafemap    1  8192  102 256,8192
+          newblk    1 524288   97 256
+        freefrag    0     0    5 128
+        freeblks    0     0    5 256
+        freefile    0     0    4 128
+          diradd    1   128   11 128
+          dirrem    1   256    5 256
+        freework    1   256    8 256
+           sbdep    0     0    1 128
+         softdep    1  1024    1 1024
+       ufs_quota    1 262144    1 
+       ufs_mount    8 33856   10 32,512,4096,8192
+             UMA  307  5648  315 16,32
+             rpc    9 13248   11 64,256,4096
+        pci_link   16  1536   16 64,128
+        atkbddev    2   128    2 64
+          busdma 8193 524544 8193 64,256
+          bounce 8192 33554432 8192 
+            intr    4 483328    4 65536
+             MCA    2   256    2 128
+            cpus    2    32    2 16
+        nexusdev    6    96    6 16
+      madt_table    0     0    2 16,4096
+         io_apic    1  4096    1 4096
+      local_apic    1  2048    1 2048
+             msi   69  8768   69 64,128
+         solaris 20944 8343344 1165570 16,32,64,128,256,384,512,1024,2048,4096,8192,16384,32768,65536
+      kstat_data   40 40960   40 1024
+           taskq    2   192    2 64,128
+       sfs_nodes   12  4608   12 384
+
+------------------------------------------------------------------------
+vmstat -z
+
+ITEM                   SIZE   LIMIT     USED     FREE      REQ FAIL SLEEP XDOM
+UMA Kegs:               384,      0,     268,       0,     276,   0,   0,   0
+UMA Zones:              768,      0,     279,       0,     287,   0,   0,   0
+UMA Slabs 0:            112,      0,   34470,       0,   34470,   0,   0,   0
+UMA Slabs 1:            176,      0,      13,       0,      13,   0,   0,   0
+UMA Hash:               256,      0,       0,       0,       0,   0,   0,   0
+2 Bucket:                32,      0,    1815,     471,   24922,   0,   0,   0
+4 Bucket:                48,      0,     674,    1104,    6050,   0,   0,   0
+8 Bucket:                80,      0,     549,     334,    3951,   0,   0,   0
+16 Bucket:              144,      0,     113,    2368,    8296,   0,   0,   0
+32 Bucket:              256,      0,    3286,     744,   35978,   0,   0,   0
+64 Bucket:              512,      0,    1284,     124,    6221,   9,   0,   0
+128 Bucket:            1024,      0,      58,      38,    1666,   0,   0,   0
+256 Bucket:            2048,      0,     160,      16,     767,   0,   0,   0
+SMR SHARED:              24,      0,      11,     497,      11,   0,   0,   0
+SMR CPU:                 32,      0,      11,     497,      11,   0,   0,   0
+vmem:                  1856,      0,       2,       6,       2,   0,   0,   0
+vmem btag:               56,      0,   12552,     434,   12921,  90,   0,   0
+VM OBJECT:              232,      0,    1666,     194,  270783,   0,   0,   0
+RADIX NODE:             152,      0,    3401,     383,  351691,   0,   0,   0
+KMAP ENTRY:              96,      0,       9,       0,       9,   0,   0,   0
+MAP ENTRY:               96,      0,    1217,     673,  931811,   0,   0,   0
+VMSPACE:                584,      0,      29,      35,   15346,   0,   0,   0
+fakepg:                  88,      0,       0,       0,       0,   0,   0,   0
+pcpu-4:                   4,      0,       0,       0,       0,   0,   0,   0
+pcpu-8:                   8,      0,    6056,     802,  144034,   0,   0,   0
+pcpu-16:                 16,      0,      12,     496,      12,   0,   0,   0
+pcpu-32:                 32,      0,       0,       0,       0,   0,   0,   0
+pcpu-64:                 64,      0,     464,      44,     464,   0,   0,   0
+malloc-16:               16,      0,       2,     252,       3,   0,   0,   0
+malloc-16:               16,      0,      52,     456,    4474,   0,   0,   0
+malloc-16:               16,      0,       2,     506,     130,   0,   0,   0
+malloc-16:               16,      0,     155,     353,   30003,   0,   0,   0
+malloc-16:               16,      0,   16802,     470,   17355,   0,   0,   0
+malloc-16:               16,      0,    1635,     651,   31503,   0,   0,   0
+malloc-16:               16,      0,     118,     390,     258,   0,   0,   0
+malloc-16:               16,      0,     428,     334,   75811,   0,   0,   0
+malloc-32:               32,      0,       0,     254,       2,   0,   0,   0
+malloc-32:               32,      0,      98,     410,   25780,   0,   0,   0
+malloc-32:               32,      0,       9,     499,      32,   0,   0,   0
+malloc-32:               32,      0,      20,     488,    5490,   0,   0,   0
+malloc-32:               32,      0,    7211,     409,    7344,   0,   0,   0
+malloc-32:               32,      0,     540,     730,   18159,   0,   0,   0
+malloc-32:               32,      0,      10,     498,    8733,   0,   0,   0
+malloc-32:               32,      0,    2770,     532,  505407,   0,   0,   0
+malloc-64:               64,      0,       3,     505,       7,   0,   0,   0
+malloc-64:               64,      0,     258,     504,   15642,   0,   0,   0
+malloc-64:               64,      0,       8,     500,      35,   0,   0,   0
+malloc-64:               64,      0,     198,     310,    2752,   0,   0,   0
+malloc-64:               64,      0,    4213,     359,   19636,   0,   0,   0
+malloc-64:               64,      0,    8792,     352,   18829,   0,   0,   0
+malloc-64:               64,      0,     239,     269,   11203,   0,   0,   0
+malloc-64:               64,      0,    2469,    1087,   87401,   0,   0,   0
+malloc-128:             128,      0,      15,     237,    1770,   0,   0,   0
+malloc-128:             128,      0,      13,     239,      24,   0,   0,   0
+malloc-128:             128,      0,       0,     252,     193,   0,   0,   0
+malloc-128:             128,      0,     420,      84,   31517,   0,   0,   0
+malloc-128:             128,      0,   13424,     310,   13736,   0,   0,   0
+malloc-128:             128,      0,    3171,     231,   27530,   0,   0,   0
+malloc-128:             128,      0,      75,     177,      82,   0,   0,   0
+malloc-128:             128,      0,    2462,     310,   75226,   0,   0,   0
+malloc-256:             256,      0,       7,     117,      98,   0,   0,   0
+malloc-256:             256,      0,      64,     184,    4491,   0,   0,   0
+malloc-256:             256,      0,       3,     121,      28,   0,   0,   0
+malloc-256:             256,      0,      10,     176,    4525,   0,   0,   0
+malloc-256:             256,      0,     436,     494,   29740,   0,   0,   0
+malloc-256:             256,      0,     330,     166,    7147,   0,   0,   0
+malloc-256:             256,      0,      58,     128,    2664,   0,   0,   0
+malloc-256:             256,      0,    8460,     654,  207972,   0,   0,   0
+malloc-384:             384,      0,       1,      29,       1,   0,   0,   0
+malloc-384:             384,      0,       5,      55,       6,   0,   0,   0
+malloc-384:             384,      0,      29,      61,    2179,   0,   0,   0
+malloc-384:             384,      0,       1,      59,       4,   0,   0,   0
+malloc-384:             384,      0,       9,      51,     132,   0,   0,   0
+malloc-384:             384,      0,      74,      16,     450,   0,   0,   0
+malloc-384:             384,      0,      75,      75,    2636,   0,   0,   0
+malloc-384:             384,      0,    3702,   41688,  298017,   0,   0,   0
+malloc-512:             512,      0,       0,       0,       0,   0,   0,   0
+malloc-512:             512,      0,       6,      54,      11,   0,   0,   0
+malloc-512:             512,      0,       6,      54,      28,   0,   0,   0
+malloc-512:             512,      0,       1,      29,       1,   0,   0,   0
+malloc-512:             512,      0,       0,       0,       0,   0,   0,   0
+malloc-512:             512,      0,      17,      43,    1821,   0,   0,   0
+malloc-512:             512,      0,       1,      29,       1,   0,   0,   0
+malloc-512:             512,      0,     492,     258,    5165,   0,   0,   0
+malloc-1024:           1024,      0,       0,      16,       1,   0,   0,   0
+malloc-1024:           1024,      0,      57,      23,      62,   0,   0,   0
+malloc-1024:           1024,      0,       1,      15,       1,   0,   0,   0
+malloc-1024:           1024,      0,       4,      28,       8,   0,   0,   0
+malloc-1024:           1024,      0,       8,      24,      37,   0,   0,   0
+malloc-1024:           1024,      0,     132,      44,   22929,   0,   0,   0
+malloc-1024:           1024,      0,       6,      42,    1764,   0,   0,   0
+malloc-1024:           1024,      0,     445,      35,    4879,   0,   0,   0
+malloc-2048:           2048,      0,       0,       0,       0,   0,   0,   0
+malloc-2048:           2048,      0,      13,      19,     158,   0,   0,   0
+malloc-2048:           2048,      0,       1,      15,       3,   0,   0,   0
+malloc-2048:           2048,      0,       1,      15,     230,   0,   0,   0
+malloc-2048:           2048,      0,     101,      11,     101,   0,   0,   0
+malloc-2048:           2048,      0,     522,      22,   15270,   0,   0,   0
+malloc-2048:           2048,      0,       2,      14,       4,   0,   0,   0
+malloc-2048:           2048,      0,      72,      24,   19421,   0,   0,   0
+malloc-4096:           4096,      0,       3,       3,       5,   0,   0,   0
+malloc-4096:           4096,      0,       4,       2,       6,   0,   0,   0
+malloc-4096:           4096,      0,       3,       3,      10,   0,   0,   0
+malloc-4096:           4096,      0,       1,       1,       1,   0,   0,   0
+malloc-4096:           4096,      0,       0,       2,       3,   0,   0,   0
+malloc-4096:           4096,      0,     124,       6,   29510,   0,   0,   0
+malloc-4096:           4096,      0,       2,       2,       6,   0,   0,   0
+malloc-4096:           4096,      0,     651,    1189,    6088,   0,   0,   0
+malloc-8192:           8192,      0,       0,       0,       0,   0,   0,   0
+malloc-8192:           8192,      0,       1,       0,       3,   0,   0,   0
+malloc-8192:           8192,      0,       3,       0,       3,   0,   0,   0
+malloc-8192:           8192,      0,      18,       4,      34,   0,   0,   0
+malloc-8192:           8192,      0,       1,       1,       5,   0,   0,   0
+malloc-8192:           8192,      0,      14,       1,     175,   0,   0,   0
+malloc-8192:           8192,      0,       2,       0,       2,   0,   0,   0
+malloc-8192:           8192,      0,      13,       4,      96,   0,   0,   0
+malloc-16384:         16384,      0,       0,       0,       0,   0,   0,   0
+malloc-16384:         16384,      0,       2,       0,       2,   0,   0,   0
+malloc-16384:         16384,      0,       1,       0,       1,   0,   0,   0
+malloc-16384:         16384,      0,       5,       2,       9,   0,   0,   0
+malloc-16384:         16384,      0,       0,       0,       0,   0,   0,   0
+malloc-16384:         16384,      0,       4,       3,     218,   0,   0,   0
+malloc-16384:         16384,      0,       0,       0,       0,   0,   0,   0
+malloc-16384:         16384,      0,       3,       3,      45,   0,   0,   0
+malloc-32768:         32768,      0,       1,       0,       1,   0,   0,   0
+malloc-32768:         32768,      0,       1,       0,       1,   0,   0,   0
+malloc-32768:         32768,      0,       4,       2,       9,   0,   0,   0
+malloc-32768:         32768,      0,       5,       1,       7,   0,   0,   0
+malloc-32768:         32768,      0,       0,       0,       0,   0,   0,   0
+malloc-32768:         32768,      0,       0,       3,     132,   0,   0,   0
+malloc-32768:         32768,      0,       0,       0,       0,   0,   0,   0
+malloc-32768:         32768,      0,       1,       2,       8,   0,   0,   0
+malloc-65536:         65536,      0,       1,       0,       1,   0,   0,   0
+malloc-65536:         65536,      0,       1,       0,       1,   0,   0,   0
+malloc-65536:         65536,      0,       0,       0,       0,   0,   0,   0
+malloc-65536:         65536,      0,       0,       0,       0,   0,   0,   0
+malloc-65536:         65536,      0,       1,       0,       1,   0,   0,   0
+malloc-65536:         65536,      0,       1,       2,    5225,   0,   0,   0
+malloc-65536:         65536,      0,       2,       0,       2,   0,   0,   0
+malloc-65536:         65536,      0,       1,       0,       1,   0,   0,   0
+SLEEPQUEUE:              88,      0,     793,      89,     793,   0,   0,   0
+kenv:                   258,      0,       2,      58,     774,   0,   0,   0
+Files:                   80,      0,      90,     288,  122161,   0,   0,   0
+filedesc0:             1072,      0,      45,      19,   15360,   0,   0,   0
+PWD:                     40,      0,      11,     751,    2203,   0,   0,   0
+rl_entry:                48,      0,       1,     507,      67,   0,   0,   0
+rangeset pctrie nodes:  152,      0,       0,       0,       0,   0,   0,   0
+TURNSTILE:              136,      0,     793,      75,     793,   0,   0,   0
+umtx pi:                 96,      0,       0,       0,       0,   0,   0,   0
+umtx_shm:                88,      0,       0,       0,       0,   0,   0,   0
+lkpicurr:               168,      0,       2,      22,       2,   0,   0,   0
+lkpimm:                  56,      0,       1,      23,       1,   0,   0,   0
+swrbuf:                2664,     32,       0,       0,       0,   0,   0,   0
+swwbuf:                2664,     16,       0,       0,       0,   0,   0,   0
+nfspbuf:               2664,     32,       0,       0,       0,   0,   0,   0
+vnpbuf:                2664,    128,       0,       0,       0,   0,   0,   0
+clpbuf:                2664,     32,       0,       0,       0,   0,   0,   0
+pbuf:                  2664,     16,       0,       0,       0,   0,   0,   0
+FPU_save_area:         1088,      0,     312,     480,    8695,   0,   0,   0
+MAC labels:              40,      0,       0,       0,       0,   0,   0,   0
+PROC:                  1384,      0,      44,      20,   15359,   0,   0,   0
+PGRP:                   120,      0,      12,     240,      32,   0,   0,   0
+THREAD:                1876,      0,     310,     482,    5249,   0,   0,   0
+cpuset:                 200,      0,       8,     116,      25,   0,   0,   0
+domainset:               40,      0,       0,     508,      15,   0,   0,   0
+audit_record:          1280,      0,       0,       0,       0,   0,   0,   0
+mbuf_packet:            256,      0,       0,     508,    4191,   0,   0,   0
+mbuf:                   256, 391009,       1,     761,   29524,   0,   0,   0
+mbuf_cluster:          2048,  61095,     508,       0,     508,   0,   0,   0
+mbuf_jumbo_page:       4096,  30547,       0,     254,       2,   0,   0,   0
+mbuf_jumbo_9k:         9216,   9051,       0,       0,       0,   0,   0,   0
+mbuf_jumbo_16k:       16384,   5091,       0,       0,       0,   0,   0,   0
+epoch_record pcpu:      256,      0,       4,      58,       4,   0,   0,   0
+ttyinq:                 160,      0,      75,     235,     270,   0,   0,   0
+ttyoutq:                256,      0,      40,     146,     141,   0,   0,   0
+skbuff:                1808,      0,       0,       0,       0,   0,   0,   0
+IOMMU_MAP_ENTRY:        112,      0,       0,       0,       0,   0,   0,   0
+DEVCTL:                1024,   1000,       0,       0,    4321,   0,   0,   0
+g_bio:                  400,      0,       0,      90,   42334,   0,   0,   0
+lkpi_dma_pctrie:        152,      0,       0,       0,       0,   0,   0,   0
+lkpi_dma_object:         32,      0,       0,       0,       0,   0,   0,   0
+vtnet_tx_hdr:            40,      0,       0,       0,       0,   0,   0,   0
+cryptop:                280,      0,       0,       0,       0,   0,   0,   0
+taskq_zone:             160,      0,       0,     186,    1893,   0,   0,   0
+VNODE:                  440,      0,    3321,      99,    6029,   0,   0,   0
+BUF TRIE:               152,      0,       6,     180,     131,   0,   0,   0
+S VFS Cache:            104,      0,    3750,     282,    3851,   0,   0,   0
+STS VFS Cache:          144,      0,       0,       0,       0,   0,   0,   0
+L VFS Cache:            320,      0,       0,      30,       1,   0,   0,   0
+LTS VFS Cache:          360,      0,       0,       0,       0,   0,   0,   0
+NAMEI:                 1024,      0,       0,      32,  150023,   0,   0,   0
+NCLNODE:                608,      0,       0,       0,       0,   0,   0,   0
+TMPFS node:             240,      0,       0,       0,       0,   0,   0,   0
+DIRHASH:               1024,      0,       0,       0,       0,   0,   0,   0
+pipe:                   736,      0,       1,      47,    1913,   0,   0,   0
+AIO:                    208,      0,       0,       0,       0,   0,   0,   0
+AIOCB:                  552,      0,       0,       0,       0,   0,   0,   0
+AIOLIO:                 272,      0,       0,       0,       0,   0,   0,   0
+Mountpoints:           2880,      0,       9,       3,      10,   0,   0,   0
+reference_cache:         48,      0,       3,    2283,   11445,   0,   0,   0
+zfs_btree_leaf_cache:  4096,      0,      45,      21,     853,   0,   0,   0
+brt_entry_cache:        168,      0,       0,       0,       0,   0,   0,   0
+ddt_cache:            29440,      0,       5,       0,       5,   0,   0,   0
+ddt_entry_flat_cache:   184,      0,       0,       0,       0,   0,   0,   0
+ddt_entry_trad_cache:   368,      0,       0,       0,       0,   0,   0,   0
+ddt_log_entry_flat_cache:144,      0,       0,       0,       0,   0,   0,   0
+ddt_log_entry_trad_cache:328,      0,       0,       0,       0,   0,   0,   0
+zio_cache:             1152,      0,       6,    3042,   86492,   0,   0,   0
+zio_link_cache:          48,      0,       0,    4064,   47392,   0,   0,   0
+zio_buf_512:            512,      0,      23,      37,      41,   0,   0,   0
+zio_data_buf_512:       512,      0,     277,     293,    3438,   0,   0,   0
+zio_buf_1024:          1024,      0,       3,      13,       3,   0,   0,   0
+zio_data_buf_1024:     1024,      0,       5,      27,      29,   0,   0,   0
+zio_buf_1536:          1536,      0,       0,       0,       0,   0,   0,   0
+zio_data_buf_1536:     1536,      0,       1,      15,       5,   0,   0,   0
+zio_buf_2048:          2048,      0,       0,       0,       0,   0,   0,   0
+zio_data_buf_2048:     2048,      0,       1,      15,       5,   0,   0,   0
+zio_buf_3072:          3072,      0,       0,       0,       0,   0,   0,   0
+zio_data_buf_3072:     3072,      0,       2,       6,      11,   0,   0,   0
+zio_buf_4096:          4096,      0,    4925,       7,    6198,   0,   0,   0
+zio_data_buf_4096:     4096,      0,     735,      23,    1637,   0,   0,   0
+zio_buf_6144:          6144,      0,       0,       0,       0,   0,   0,   0
+zio_data_buf_6144:     6144,      0,       0,       2,       4,   0,   0,   0
+zio_buf_8192:          8192,      0,       9,       6,      70,   0,   0,   0
+zio_data_buf_8192:     8192,      0,       3,      12,      66,   0,   0,   0
+zio_buf_12288:        12288,      0,       0,       0,       0,   0,   0,   0
+zio_data_buf_12288:   12288,      0,       1,       2,       8,   0,   0,   0
+zio_buf_16384:        16384,      0,     297,    1182,    9439,   0,   0,   0
+zio_data_buf_16384:   16384,      0,       3,     983,    5194,   0,   0,   0
+zio_buf_comb_24576:   24576,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_32768:   32768,      0,       6,       5,      62,   0,   0,   0
+zio_buf_comb_49152:   49152,      0,       0,       1,       1,   0,   0,   0
+zio_buf_comb_65536:   65536,      0,       2,       7,      49,   0,   0,   0
+zio_buf_comb_98304:   98304,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_131072: 131072,      0,      65,      29,     754,   0,   0,   0
+zio_buf_comb_196608: 196608,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_262144: 262144,      0,       0,       1,      15,   0,   0,   0
+zio_buf_comb_393216: 393216,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_524288: 524288,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_786432: 786432,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_1048576:1048576,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_1572864:1572864,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_2097152:2097152,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_3145728:3145728,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_4194304:4194304,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_6291456:6291456,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_8388608:8388608,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_12582912:12582912,      0,       0,       0,       0,   0,   0,   0
+zio_buf_comb_16777216:16777216,      0,       0,       0,       0,   0,   0,   0
+abd_chunk:             4096,      0,   19368,    2668,   38038,   0,   0,   0
+sa_cache:               272,      0,    3256,      44,    3296,   0,   0,   0
+dnode_t:                952,      0,    3541,   41787,  132846,   0,   0,   0
+arc_buf_hdr_t_full:     368,      0,    8544,      36,    8710,   0,   0,   0
+arc_buf_hdr_t_l2only:    96,      0,       0,       0,       0,   0,   0,   0
+arc_buf_t:               32,      0,    1107,     671,   12750,   0,   0,   0
+dmu_buf_impl_t:         376,      0,    4535,   42325,  144956,   0,   0,   0
+dbuf_dirty_record_t:    384,      0,      13,   40637,  138322,   0,   0,   0
+zil_lwb_cache:          376,      0,       2,      58,       9,   0,   0,   0
+zil_zcw_cache:           80,      0,       0,     126,       7,   0,   0,   0
+sio_cache_compact_0:    144,      0,       0,       0,       0,   0,   0,   0
+sio_cache_ext_0:        168,      0,       0,       0,       0,   0,   0,   0
+sio_cache_compact_1:    160,      0,       0,       0,       0,   0,   0,   0
+sio_cache_ext_1:        184,      0,       0,       0,       0,   0,   0,   0
+sio_cache_compact_2:    176,      0,       0,       0,       0,   0,   0,   0
+zap_name:               328,      0,       0,      60,   21829,   0,   0,   0
+zap_attr_cache:         288,      0,       0,      60,     193,   0,   0,   0
+zap_name_long:         1096,      0,       0,       0,       0,   0,   0,   0
+zap_attr_long_cache:   1056,      0,       0,      16,     952,   0,   0,   0
+zfs_znode_cache:        472,      0,    3256,      74,    3296,   0,   0,   0
+ksiginfo:               112,      0,      54,     198,      82,   0,   0,   0
+itimer:                 352,      0,       0,       0,       0,   0,   0,   0
+KNOTE:                  160,      0,      12,     112,      14,   0,   0,   0
+socket:                1024,  31347,      24,     738,   18002,   0,   0,   0
+IPsec SA lft_c:          16,      0,       0,       0,       0,   0,   0,   0
+unpcb:                  320,  31347,      18,     490,    3968,   0,   0,   0
+ripcb:                  376,      0,       0,       0,       0,   0,   0,   0
+tcp_inpcb:             1304,      0,       2,       6,       2,   0,   0,   0
+udp_inpcb:              408,      0,       3,      87,    9624,   0,   0,   0
+udplite_inpcb:          408,      0,       0,       0,       0,   0,   0,   0
+routing nhops:          256,      0,       6,     118,    2596,   0,   0,   0
+tcpreass:                48,   3818,       0,       0,       0,   0,   0,   0
+tcp_log:                416,5000000,       0,       0,       0,   0,   0,   0
+tcp_log_id_bucket:      176,      0,       0,       0,       0,   0,   0,   0
+tcp_log_id_node:        120,      0,       0,       0,       0,   0,   0,   0
+tfo:                      4,      0,       0,       0,       0,   0,   0,   0
+tfo_ccache_entries:      80,      0,       0,       0,       0,   0,   0,   0
+sackhole:                32,      0,       0,       0,       0,   0,   0,   0
+rtentry:                168,      0,       8,     116,      10,   0,   0,   0
+ipq:                     56,   1909,       0,       0,       0,   0,   0,   0
+syncache:               168,  15360,       0,       0,       0,   0,   0,   0
+hostcache:               64,  15360,       0,       0,       0,   0,   0,   0
+swpctrie:               152, 122226,       0,       0,       0,   0,   0,   0
+swblk:                  136, 122206,       0,       0,       0,   0,   0,   0
+ada_ccb:                272,      0,       0,       0,       0,   0,   0,   0
+da_ccb:                 544,      0,       0,       0,       0,   0,   0,   0
+FFS inode:              200,      0,      17,     107,      21,   0,   0,   0
+FFS1 dinode:            128,      0,       0,       0,       0,   0,   0,   0
+FFS2 dinode:            256,      0,      17,     107,      21,   0,   0,   0
+rtentry:                168,      0,       1,     123,     496,   0,   0,   0
+ipq:                     56,   1909,       0,       0,       0,   0,   0,   0
+syncache:               168,  15360,       0,       0,       0,   0,   0,   0
+hostcache:               64,  15360,       0,       0,       0,   0,   0,   0
+
+------------------------------------------------------------------------
+vmstat -i
+
+interrupt                          total       rate
+irq3: uart1 uart3                    160         10
+irq4: uart0 uart2                     73          5
+cpu0:timer                         10040        649
+cpu1:timer                          9652        624
+irq41: virtio_pci0                 11897        769
+irq43: virtio_pci1                    51          3
+irq45: virtio_pci2                   651         42
+irq47: virtio_pci3                    73          5
+irq48: ahci0:ch0                     171         11
+irq66: virtio_pci5                     1          0
+irq84: virtio_pci6                     1          0
+Total                              32770       2119
+
+------------------------------------------------------------------------
+pstat -T
+
+ 90/31347 files
+0M/0M swap space
+
+------------------------------------------------------------------------
+pstat -s
+
+Device          1K-blocks     Used    Avail Capacity
+
+------------------------------------------------------------------------
+iostat
+
+iostat: readkmem: error reading value (kvm_read): invalid address (0x0)
+devstat_checkversion: userland devstat version 6 is not the same as the kernel
+devstat_checkversion: devstat version -1
+devstat_checkversion: libdevstat newer than kernel
+
+
+------------------------------------------------------------------------
+ipcs -a
+
+Message Queues:
+T           ID          KEY MODE        OWNER    GROUP    CREATOR  CGROUP                 CBYTES                 QNUM               QBYTES        LSPID        LRPID STIME    RTIME    CTIME   
+
+Shared Memory:
+T           ID          KEY MODE        OWNER    GROUP    CREATOR  CGROUP         NATTCH        SEGSZ         CPID         LPID ATIME    DTIME    CTIME   
+
+Semaphores:
+T           ID          KEY MODE        OWNER    GROUP    CREATOR  CGROUP          NSEMS OTIME    CTIME   
+
+
+------------------------------------------------------------------------
+ipcs -T
+
+msginfo:
+	msgmax:        16384	(max characters in a message)
+	msgmni:           40	(# of message queues)
+	msgmnb:         2048	(max characters in a message queue)
+	msgtql:           40	(max # of messages in system)
+	msgssz:            8	(size of a message segment)
+	msgseg:         2048	(# of message segments in system)
+
+shminfo:
+	shmmax:    536870912	(max shared memory segment size)
+	shmmin:            1	(min shared memory segment size)
+	shmmni:          192	(max number of shared memory identifiers)
+	shmseg:          128	(max shared memory segments per process)
+	shmall:       131072	(max amount of shared memory in pages)
+
+seminfo:
+	semmni:           50	(# of semaphore identifiers)
+	semmns:          340	(# of semaphores in system)
+	semmnu:          150	(# of undo structures in system)
+	semmsl:          340	(max # of semaphores per id)
+	semopm:          100	(max # of operations per semop call)
+	semume:           50	(max # of undo entries per process)
+	semusz:          832	(size in bytes of undo structure)
+	semvmx:        32767	(semaphore maximum value)
+	semaem:        16384	(adjust on exit max value)
+
+
+------------------------------------------------------------------------
+netstat -s
+
+tcp:
+	0 packets sent
+		0 data packets (0 bytes)
+		0 data packets (0 bytes) retransmitted
+		0 data packets unnecessarily retransmitted
+		0 resends initiated by MTU discovery
+		0 ack-only packets (0 delayed)
+		0 URG only packets
+		0 window probe packets
+		0 window update packets
+		0 control packets
+	0 packets received
+		0 acks (for 0 bytes)
+		0 duplicate acks
+		0 UDP tunneled pkts
+		0 UDP tunneled pkt cnt with errors
+		0 acks for data not yet sent
+		0 acks for data never been sent (ghost acks)
+		0 acks for data being too old
+		0 packets (0 bytes) received in-sequence
+		0 completely duplicate packets (0 bytes)
+		0 old duplicate packets
+		0 packets with some dup. data (0 bytes duped)
+		0 out-of-order packets (0 bytes)
+		0 packets (0 bytes) of data after window
+		0 window probes
+		0 window update packets
+		0 packets received with dsack
+		0 dsack bytes received (no TLP involved)
+		0 dsack bytes received (TLP responsible)
+		0 packets received after close
+		0 discarded for bad checksums
+		0 discarded for bad header offset fields
+		0 discarded because packet too short
+		0 discarded due to full reassembly queue
+	0 connection requests
+	0 connection accepts
+	0 bad connection attempts
+	0 listen queue overflows
+	0 ignored RSTs in the windows
+	0 connections established (including accepts)
+	0 connections closed (including 0 drops)
+	0 embryonic connections dropped
+	0 segments updated rtt (of 0 attempts)
+	0 retransmit timeouts
+		0 connections dropped by rexmit timeout
+	0 persist timeouts
+		0 connections dropped by persist timeout
+	0 Connections (fin_wait_2) dropped because of timeout
+	0 keepalive timeouts
+		0 keepalive probes sent
+		0 connections dropped by keepalive
+	0 connections dropped due to exceeding progress time
+	0 correct ACK header predictions
+	0 correct data packet header predictions
+	0 syncache entries added
+		0 retransmitted
+		0 dupsyn
+		0 dropped
+		0 completed
+		0 bucket overflow
+		0 cache overflow
+		0 reset
+		0 stale
+		0 aborted
+		0 badack
+		0 unreach
+		0 zone failures
+	0 cookies sent
+		0 cookies received
+		0 spurious cookies rejected
+		0 failed cookies rejected
+	0 hostcache entries added
+		0 cache lookup hits
+		0 cache lookup misses
+		0 bucket overflows
+		0 allocation failures
+		0 connections updated cached RTT on close
+		0 times used RTT from hostcache
+		0 connections updated cached RTT variance on close
+		0 times used RTT variance from hostcache
+		0 connections updated cached ssthresh on close
+		0 times used slow-start threshold from hostcache
+		0 connections updated cached congestion windows on close
+		0 connections updated cached send buffer space
+		0 connections updated cached recv buffer space
+	0 SACK recovery episodes
+	0 segment rexmits in SACK recovery episodes
+	0 tso chunk rexmits in SACK recovery episodes
+	0 byte rexmits in SACK recovery episodes
+	0 SACK options (SACK blocks) received
+	0 SACK options (SACK blocks) sent
+	0 SACK retransmissions lost
+	0 SACK scoreboard overflow
+	0 packets received with ECN CE bit set
+	0 packets received with ECN ECT(0) bit set
+	0 packets received with ECN ECT(1) bit set
+	0 packets sent with ECN ECT(0) bit set
+	0 packets sent with ECN ECT(1) bit set
+	0 successful ECN handshakes
+	0 times ECN reduced the congestion window
+	0 ACE SYN packets with Non-ECT
+	0 ACE SYN packets with ECT0
+	0 ACE SYN packets with ECT1
+	0 ACE SYN packets with CE
+	0 packets with matching signature received
+	0 packets with bad signature received
+	0 times failed to make signature due to no SA
+	0 times unexpected signature received
+	0 times no signature provided by segment
+	0 Path MTU discovery black hole detection activations
+	0 Path MTU discovery black hole detection min MSS activations
+	0 Path MTU discovery black hole detection failures
+	0 times connection in TIME-WAIT responded with ACK
+	0 times connection in TIME-WAIT was actively recycled
+	0 times connection in TIME-WAIT responded with RST
+TCP connection count by state:
+	0 connections in CLOSED state
+	2 connections in LISTEN state
+	0 connections in SYN_SENT state
+	0 connections in SYN_RCVD state
+	0 connections in ESTABLISHED state
+	0 connections in CLOSE_WAIT state
+	0 connections in FIN_WAIT_1 state
+	0 connections in CLOSING state
+	0 connections in LAST_ACK state
+	0 connections in FIN_WAIT_2 state
+	0 connections in TIME_WAIT state
+udp:
+	0 datagrams received
+	0 with incomplete header
+	0 with bad data length field
+	0 with bad checksum
+	0 with no checksum
+	0 dropped due to no socket
+	0 broadcast/multicast datagrams undelivered
+	0 dropped due to full socket buffers
+	0 not for hashed pcb
+	0 delivered
+	0 datagrams output
+	0 times multicast source filter matched
+ip:
+	0 total packets received
+	0 bad header checksums
+	0 with size smaller than minimum
+	0 with data size < data length
+	0 with ip length > max ip packet size
+	0 with header length < data size
+	0 with data length < header length
+	0 with bad options
+	0 with incorrect version number
+	0 fragments received
+	0 fragments dropped (dup or out of space)
+	0 fragments dropped after timeout
+	0 packets reassembled ok
+	0 packets for this host
+	0 packets for unknown/unsupported protocol
+	0 packets forwarded (0 packets fast forwarded)
+	0 packets not forwardable
+	0 packets received for unknown multicast group
+	0 redirects sent
+	0 packets sent from this host
+	0 packets sent with fabricated ip header
+	0 output packets dropped due to no bufs, etc.
+	0 output packets discarded due to no route
+	0 output datagrams fragmented
+	0 fragments created
+	0 datagrams that can't be fragmented
+	0 tunneling packets that can't find gif
+	0 datagrams with bad address in header
+icmp:
+	0 calls to icmp_error
+	0 errors not generated in response to an icmp message
+	0 messages with bad code fields
+	0 messages less than the minimum length
+	0 messages with bad checksum
+	0 messages with bad length
+	0 multicast echo requests ignored
+	0 multicast timestamp requests ignored
+	0 message responses generated
+	0 invalid return addresses
+	0 no return routes
+arp:
+	0 ARP requests sent
+	0 ARP requests failed to sent
+	0 ARP replies sent
+	0 ARP requests received
+	0 ARP replies received
+	0 ARP packets received
+	0 total packets dropped due to no ARP entry
+	0 ARP entrys timed out
+	0 Duplicate IPs seen
+ip6:
+	0 total packets received
+	0 with size smaller than minimum
+	0 with data size < data length
+	0 with bad options
+	0 with incorrect version number
+	0 fragments received
+	0 fragments dropped (dup or out of space)
+	0 fragments dropped after timeout
+	0 fragments that exceeded limit
+	0 atomic fragments
+	0 packets reassembled ok
+	0 packets for this host
+	0 packets forwarded
+	0 packets not forwardable
+	0 redirects sent
+	0 packets sent from this host
+	0 packets sent with fabricated ip header
+	0 output packets dropped due to no bufs, etc.
+	0 output packets discarded due to no route
+	0 output datagrams fragmented
+	0 fragments created
+	0 datagrams that can't be fragmented
+	0 packets that violated scope rules
+	0 multicast packets which we don't join
+	Mbuf statistics:
+		0 one mbuf
+		0 one ext mbuf
+		0 two or more ext mbuf
+	0 packets whose headers are not contiguous
+	0 tunneling packets that can't find gif
+	0 packets discarded because of too many headers
+	0 failures of source address selection
+icmp6:
+	0 calls to icmp6_error
+	0 errors not generated in response to an icmp6 message
+	0 errors not generated because of rate limitation
+	0 messages with bad code fields
+	0 messages < minimum length
+	0 bad checksums
+	0 messages with bad length
+	0 total packets dropped due to failed NDP resolution
+	Histogram of error messages to be generated:
+		0 no route
+		0 administratively prohibited
+		0 beyond scope
+		0 address unreachable
+		0 port unreachable
+		0 packet too big
+		0 time exceed transit
+		0 time exceed reassembly
+		0 erroneous header field
+		0 unrecognized next header
+		0 unrecognized option
+		0 redirect
+		0 unknown
+	0 message responses generated
+	0 messages with too many ND options
+	0 messages with bad ND options
+	0 bad neighbor solicitation messages
+	0 bad neighbor advertisement messages
+	0 bad router solicitation messages
+	0 bad router advertisement messages
+	0 bad redirect messages
+	0 default routers overflows
+	0 prefix overflows
+	0 neighbour entries overflows
+	0 redirect overflows
+	0 messages with invalid hop limit
+	0 path MTU changes
+rip6:
+	0 messages received
+	0 checksum calculations on inbound
+	0 messages with bad checksum
+	0 messages dropped due to no socket
+	0 multicast messages dropped due to no socket
+	0 messages dropped due to full socket buffers
+	0 delivered
+	0 datagrams output
+pfkey:
+	0 requests sent from userland
+	0 bytes sent from userland
+	0 messages with invalid length field
+	0 messages with invalid version field
+	0 messages with invalid message type field
+	0 messages too short
+	0 messages with memory allocation failure
+	0 messages with duplicate extension
+	0 messages with invalid extension type
+	0 messages with invalid sa type
+	0 messages with invalid address extension
+	0 requests sent to userland
+	0 bytes sent to userland
+	0 messages toward single socket
+	0 messages toward all sockets
+	0 messages toward registered sockets
+	0 messages with memory allocation failure
+
+------------------------------------------------------------------------
+netstat -m
+
+1/1269/1270 mbufs in use (current/cache/total)
+0/508/508/61095 mbuf clusters in use (current/cache/total/max)
+0/508 mbuf+clusters out of packet secondary zone in use (current/cache)
+0/254/254/30547 4k (page size) jumbo clusters in use (current/cache/total/max)
+0/0/0/9051 9k jumbo clusters in use (current/cache/total/max)
+0/0/0/5091 16k jumbo clusters in use (current/cache/total/max)
+0K/2349K/2349K bytes allocated to network (current/cache/total)
+0/0/0 requests for mbufs denied (mbufs/clusters/mbuf+clusters)
+0/0/0 requests for mbufs delayed (mbufs/clusters/mbuf+clusters)
+0/0/0 requests for jumbo clusters delayed (4k/9k/16k)
+0/0/0 requests for jumbo clusters denied (4k/9k/16k)
+0 sendfile syscalls
+0 sendfile syscalls completed without I/O request
+0 requests for I/O initiated by sendfile
+0 pages read by sendfile as part of a request
+0 pages were valid at time of a sendfile request
+0 pages were valid and substituted to bogus page
+0 pages were requested for read ahead by applications
+0 pages were read ahead by sendfile
+0 times sendfile encountered an already busy page
+0 requests for sfbufs denied
+0 requests for sfbufs delayed
+
+------------------------------------------------------------------------
+netstat -anA
+
+
+------------------------------------------------------------------------
+netstat -aL
+
+
+------------------------------------------------------------------------
+fstat
+
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+fstat: znode_t size mismatch, data could be wrong
+USER     CMD          PID   FD MOUNT      INUM MODE         SZ|DV R/W
+root     ifconfig   15359 root /             5 ?---------  4294967296  r
+root     ifconfig   15359   wd /         82277 ?---------  4294967296  r
+root     ifconfig   15359 jail /             5 ?---------  4294967296  r
+root     ifconfig   15359 text /          1828 ?---------       0  r
+root     ifconfig   15359    0 /dev         20 crw-rw-rw-    null  r
+root     ifconfig   15359    1 /         82278 ?---------       0  w
+root     ifconfig   15359    2 /         82279 ?---------       0  w
+root     ifconfig   15359    3* netlink raw 0 fffff8002adbc000
+root     ifconfig   15359    4* internet dgram udp fffff80023327700
+root     sh         15356 root /             5 ?---------  4294967296  r
+root     sh         15356   wd /         82277 ?---------  4294967296  r
+root     sh         15356 jail /             5 ?---------  4294967296  r
+root     sh         15356 text /            43 ?---------       0  r
+root     sh         15356    0 /dev         20 crw-rw-rw-    null  r
+root     sh         15356    1 /         82278 ?---------       0  w
+root     sh         15356    2 /         82279 ?---------       0  w
+root     sleep      14671 root /             5 ?---------  4294967296  r
+root     sleep      14671   wd /qa           2 drwxr-xr-x     512  r
+root     sleep      14671 text /            44 ?---------       0  r
+root     sleep      14671    0 /dev         20 crw-rw-rw-    null  r
+root     sleep      14671    1 /results      4 -rw-r--r--     455  w
+root     sleep      14671    2 /results      4 -rw-r--r--     455  w
+root     sleep      13099 root /             5 ?---------  4294967296  r
+root     sleep      13099   wd /         82277 ?---------  4294967296  r
+root     sleep      13099 jail /             5 ?---------  4294967296  r
+root     sleep      13099 text /            44 ?---------       0  r
+root     sleep      13099    0 /dev         20 crw-rw-rw-    null  r
+root     sleep      13099    1 /         82278 ?---------       0  w
+root     sleep      13099    2 /         82279 ?---------       0  w
+root     sh         13098 root /             5 ?---------  4294967296  r
+root     sh         13098   wd /         82277 ?---------  4294967296  r
+root     sh         13098 jail /             5 ?---------  4294967296  r
+root     sh         13098 text /            43 ?---------       0  r
+root     sh         13098    0 /dev         20 crw-rw-rw-    null  r
+root     sh         13098    1 /         82278 ?---------       0  w
+root     sh         13098    2 /         82279 ?---------       0  w
+root     sh         13079 root /             5 ?---------  4294967296  r
+root     sh         13079   wd /         82277 ?---------  4294967296  r
+root     sh         13079 jail /             5 ?---------  4294967296  r
+root     sh         13079 text /            43 ?---------       0  r
+root     sh         13079    0 /dev         20 crw-rw-rw-    null  r
+root     sh         13079    1 /         82278 ?---------       0  w
+root     sh         13079    2 /         82279 ?---------       0  w
+root     kyua       12552 root /             5 ?---------  4294967296  r
+root     kyua       12552   wd /         73096 ?---------       0  r
+root     kyua       12552 text /          2041 ?---------       0  r
+root     kyua       12552    0 /dev         20 crw-rw-rw-    null  r
+root     kyua       12552    1 /results      3 -rw-r--r--     763  w
+root     kyua       12552    2 /results      3 -rw-r--r--     763  w
+root     kyua       12552    3 /dev        117 crw-------  ttyV1.1  w
+root     kyua       12552    4 /results      6 -rw-r--r--   65536 rw
+root     kyua       12552    5 /results     11 -rw-r--r--   41552 rw
+root     sh          1491 root /             5 ?---------  4294967296  r
+root     sh          1491   wd /          1785 ?---------       0  r
+root     sh          1491 text /            43 ?---------       0  r
+root     sh          1491 ctty /dev         69 crw-------   ttyu0 rw
+root     sh          1491    0 /dev         69 crw-------   ttyu0 rw
+root     sh          1491    1 /dev         69 crw-------   ttyu0 rw
+root     sh          1491    2 /dev         69 crw-------   ttyu0 rw
+root     sh          1491   10 /dev         69 crw-------   ttyu0 rw
+root     tail        1483 root /             5 ?---------  4294967296  r
+root     tail        1483   wd /qa           2 drwxr-xr-x     512  r
+root     tail        1483 text /          2193 ?---------       0  r
+root     tail        1483    0 /qa           8 -rw-r--r--      26  r
+root     tail        1483    1 /dev        116 crw-------  ttyV1.0  w
+root     tail        1483    2 -         -         bad    -
+root     tail        1483    3 [procdesc]
+root     tail        1483    4* local stream fffff8000a98eb40
+root     tail        1483    6* local stream fffff8000a98e3c0 <-> fffff8000a98e8c0
+root     sh          1477 root /             5 ?---------  4294967296  r
+root     sh          1477   wd /qa           2 drwxr-xr-x     512  r
+root     sh          1477 text /            43 ?---------       0  r
+root     sh          1477    0 /dev         20 crw-rw-rw-    null  r
+root     sh          1477    1 /results      4 -rw-r--r--     455  w
+root     sh          1477    2 /results      4 -rw-r--r--     455  w
+root     sh          1477   10 /qa          11 -rw-r--r--     981  r
+root     sh          1476 root /             5 ?---------  4294967296  r
+root     sh          1476   wd /         73096 ?---------       0  r
+root     sh          1476 text /            43 ?---------       0  r
+root     sh          1476    0 /dev         20 crw-rw-rw-    null  r
+root     sh          1476    1 /results      3 -rw-r--r--     763  w
+root     sh          1476    2 /results      3 -rw-r--r--     763  w
+root     sh          1476   10 /qa          12 -rw-r--r--     658  r
+root     sh          1474 root /             5 ?---------  4294967296  r
+root     sh          1474   wd /qa           2 drwxr-xr-x     512  r
+root     sh          1474 text /            43 ?---------       0  r
+root     sh          1474    0 /dev         20 crw-rw-rw-    null  r
+root     sh          1474    1 /results      4 -rw-r--r--     455  w
+root     sh          1474    2 /results      4 -rw-r--r--     455  w
+root     sh          1474   11 /dev         20 crw-rw-rw-    null rw
+root     tail        1473 root /             5 ?---------  4294967296  r
+root     tail        1473   wd /qa           2 drwxr-xr-x     512  r
+root     tail        1473 text /          2193 ?---------       0  r
+root     tail        1473    0 /qa           8 -rw-r--r--      26  r
+root     tail        1473    1 /dev        116 crw-------  ttyV1.0  w
+root     tail        1473    2 -         -         bad    -
+root     tail        1473    3 /results      4 -rw-r--r--     455  r
+root     tail        1473    4* local stream fffff8000a98e8c0 <-> fffff8000a98e3c0
+root     login       1472 root /             5 ?---------  4294967296  r
+root     login       1472   wd /          1785 ?---------       0  r
+root     login       1472 text /          2074 ?---------       0  r
+root     login       1472 ctty /dev         69 crw-------   ttyu0 rw
+root     login       1472    0 /dev         69 crw-------   ttyu0 rw
+root     login       1472    1 /dev         69 crw-------   ttyu0 rw
+root     login       1472    2 /dev         69 crw-------   ttyu0 rw
+root     login       1472    3* local dgram fffff8000a98e280 <-> fffff8000a98ea00
+root     sleep       1471 root /             5 ?---------  4294967296  r
+root     sleep       1471   wd /qa           2 drwxr-xr-x     512  r
+root     sleep       1471 text /            44 ?---------       0  r
+root     sleep       1471    0 /dev         20 crw-rw-rw-    null  r
+root     sleep       1471    1 /dev        117 crw-------  ttyV1.1  w
+root     sleep       1471    2 -         -         bad    -
+root     logger      1462 root /             5 ?---------  4294967296  r
+root     logger      1462   wd /             5 ?---------  4294967296  r
+root     logger      1462 text /          2073 ?---------       0  r
+root     logger      1462    0 /dev         20 crw-rw-rw-    null rw
+root     logger      1462    1 /dev         20 crw-rw-rw-    null rw
+root     logger      1462    2 /dev         20 crw-rw-rw-    null rw
+root     logger      1462    3 [procdesc]
+root     logger      1462    6* local stream fffff8001ff60640 <-> fffff8001ff60780
+root     logger      1457 root /             5 ?---------  4294967296  r
+root     logger      1457   wd /             5 ?---------  4294967296  r
+root     logger      1457 text /          2073 ?---------       0  r
+root     logger      1457    0* pipe fffffe006215d700 <-> fffffe006215d858      0 rw
+root     logger      1457    1 -         -         bad    -
+root     logger      1457    2 -         -         bad    -
+root     logger      1457    4* local stream fffff8001ff60780 <-> fffff8001ff60640
+root     sleep       1456 root /             5 ?---------  4294967296  r
+root     sleep       1456   wd /             5 ?---------  4294967296  r
+root     sleep       1456 text /            44 ?---------       0  r
+root     sleep       1456    0 /dev         20 crw-rw-rw-    null  r
+root     sleep       1456    1* pipe fffffe006215d858 <-> fffffe006215d700      0 rw
+root     sleep       1456    2* pipe fffffe006215d858 <-> fffffe006215d700      0 rw
+root     sh          1455 root /             5 ?---------  4294967296  r
+root     sh          1455   wd /             5 ?---------  4294967296  r
+root     sh          1455 text /            43 ?---------       0  r
+root     sh          1455    0 /dev         20 crw-rw-rw-    null  r
+root     sh          1455    1* pipe fffffe006215d858 <-> fffffe006215d700      0 rw
+root     sh          1455    2* pipe fffffe006215d858 <-> fffffe006215d700      0 rw
+root     sshd        1414 root /             5 ?---------  4294967296  r
+root     sshd        1414   wd /             5 ?---------  4294967296  r
+root     sshd        1414 text /         63238 ?---------       0  r
+root     sshd        1414    0 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    1 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    2 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    3 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    4 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    5 /dev         20 crw-rw-rw-    null rw
+root     sshd        1414    6* internet6 stream tcp fffff8002a2fa540
+root     sshd        1414    7* internet stream tcp fffff8002a2fa000
+root     tail        1373 root /             5 ?---------  4294967296  r
+root     tail        1373   wd /qa           2 drwxr-xr-x     512  r
+root     tail        1373 text /          2193 ?---------       0  r
+root     tail        1373    0 /dev         20 crw-rw-rw-    null  r
+root     tail        1373    1 /dev         52 crw-------  ttyV0.0  w
+root     tail        1373    2 -         -         bad    -
+root     tail        1373    3 [procdesc]
+root     tail        1373    4* local stream fffff8000a98e780
+root     tail        1373    6* local stream fffff8000a98e500 <-> fffff8000a98e640
+root     cron        1369 root /             5 ?---------  4294967296  r
+root     cron        1369   wd /var         18 ?---------       0  r
+root     cron        1369 text /         63048 ?---------       0  r
+root     cron        1369    0 /dev         20 crw-rw-rw-    null rw
+root     cron        1369    1 /dev         20 crw-rw-rw-    null rw
+root     cron        1369    2 /dev         20 crw-rw-rw-    null rw
+root     cron        1369    3 /var         44 ?---------  4294967296  r
+root     cron        1369    4 /var        133 ?---------  4294967296  w
+root     tail        1365 root /             5 ?---------  4294967296  r
+root     tail        1365   wd /qa           2 drwxr-xr-x     512  r
+root     tail        1365 text /          2193 ?---------       0  r
+root     tail        1365    0 /dev         20 crw-rw-rw-    null  r
+root     tail        1365    1 /dev         52 crw-------  ttyV0.0  w
+root     tail        1365    2 -         -         bad    -
+root     tail        1365    3 /results      3 -rw-r--r--     763  r
+root     tail        1365    4* local stream fffff8000a98e640 <-> fffff8000a98e500
+root     sh          1339 root /             5 ?---------  4294967296  r
+root     sh          1339   wd /qa           2 drwxr-xr-x     512  r
+root     sh          1339 text /            43 ?---------       0  r
+root     sh          1339    0 /dev         20 crw-rw-rw-    null  r
+root     sh          1339    1 /results      3 -rw-r--r--     763  w
+root     sh          1339    2 /results      3 -rw-r--r--     763  w
+root     sh          1339   10 /qa           9 -rw-r--r--    4321  r
+root     sh          1339   11 /dev         20 crw-rw-rw-    null rw
+root     sh          1339   12 -         -         bad    -
+root     sh          1339   13 -         -         bad    -
+root     sh          1339   14 /dev         53 crw-------  ttyV0.1  w
+root     syslogd     1182 root /             5 ?---------  4294967296  r
+root     syslogd     1182   wd /             5 ?---------  4294967296  r
+root     syslogd     1182 text /         63240 ?---------       0  r
+root     syslogd     1182    0 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1182    1 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1182    2 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1182   13 [procdesc]
+root     syslogd     1182   17* local stream fffff8000a98edc0 <-> fffff8001ff60b40
+root     syslogd     1181 root /             5 ?---------  4294967296  r
+root     syslogd     1181   wd /             5 ?---------  4294967296  r
+root     syslogd     1181 text /         63240 ?---------       0  r
+root     syslogd     1181    0 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1181    1 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1181    2 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1181   13 [procdesc]
+root     syslogd     1181   17* local stream fffff8001ff60dc0 <-> fffff8001ff50280
+root     syslogd     1178 root /             5 ?---------  4294967296  r
+root     syslogd     1178   wd /             5 ?---------  4294967296  r
+root     syslogd     1178 text /         63240 ?---------       0  r
+root     syslogd     1178    0 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1178    1 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1178    2 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1178    3 /var         44 ?---------  4294967296  r
+root     syslogd     1178    4 /var         80 ?---------  4294967296  w
+root     syslogd     1178    5 /dev         34 crw-------    klog  r
+root     syslogd     1178    6* internet6 dgram udp fffff8000aafba80
+root     syslogd     1178    7* internet dgram udp fffff8000aafb8c0
+root     syslogd     1178    8* local dgram fffff8000a98ea00
+root     syslogd     1178    9 /var         44 ?---------  4294967296  r
+root     syslogd     1178   10* local dgram fffff8000a98ec80
+root     syslogd     1178   11 /var         44 ?---------  4294967296  r
+root     syslogd     1178   12 /dev         20 crw-rw-rw-    null rw
+root     syslogd     1178   16* local stream fffff8001ff50280 <-> fffff8001ff60dc0
+root     syslogd     1178   18* local stream fffff8001ff60b40 <-> fffff8000a98edc0
+root     syslogd     1178   27 -         -         bad    -
+root     syslogd     1178   28 /var/log    135 ?---------  4294967296  w
+root     syslogd     1178   29 /var/log    136 ?---------  4294967296  w
+root     syslogd     1178   30 /var/log    129 ?---------  4294967296  w
+root     syslogd     1178   31 /var/log    134 ?---------  4294967296  w
+root     syslogd     1178   32 /var/log    130 ?---------  4294967296  w
+root     syslogd     1178   33 /var/log    132 ?---------  4294967296  w
+root     syslogd     1178   34 /var/log    131 ?---------  4294967296  w
+root     syslogd     1178   35 /var/log    137 ?---------  4294967296  w
+root     syslogd     1178   36 /var/log    138 ?---------  4294967296  w
+root     devd         855 root /             5 ?---------  4294967296  r
+root     devd         855   wd /             5 ?---------  4294967296  r
+root     devd         855 text /          1802 ?---------       0  r
+root     devd         855    0 /dev         20 crw-rw-rw-    null rw
+root     devd         855    1 /dev         20 crw-rw-rw-    null rw
+root     devd         855    2 /dev         20 crw-rw-rw-    null rw
+root     devd         855    3 /dev          9 crw-------  devctl  r
+root     devd         855    4* local stream fffff8001ff503c0
+root     devd         855    5* local seqpak fffff8000a994000
+root     devd         855    6 /var         44 ?---------  4294967296  r
+root     devd         855    7 /var         75 ?---------  4294967296  w
+root     devd         855    8* local dgram fffff8001ff50140 <-> fffff8000a98ea00
+root     init           1 root /             5 ?---------  4294967296  r
+root     init           1   wd /             5 ?---------  4294967296  r
+root     init           1 text /          1829 ?---------       0  r
+root     kernel         0 root /             5 ?---------  4294967296  r
+root     kernel         0   wd /             5 ?---------  4294967296  r
+
+------------------------------------------------------------------------
+dmesg
+
+dmesg: /boot/kernel/kernel: msgbufp not found
+
+------------------------------------------------------------------------
+kernel config
+
+options	CONFIG_AUTOGENERATED
+ident	GENERIC
+machine	amd64
+cpu	HAMMER
+makeoptions	WITH_CTF=1
+makeoptions	DEBUG=-g
+options	IICHID_SAMPLING
+options	HID_DEBUG
+options	EVDEV_SUPPORT
+options	XENHVM
+options	USB_DEBUG
+options	RANDOM_ENABLE_MOUSE
+options	RANDOM_ENABLE_KBD
+options	RANDOM_ENABLE_TPM
+options	AH_AR5416_INTERRUPT_MITIGATION
+options	IEEE80211_DEBUG
+options	SC_PIXEL_MODE
+options	PPS_SYNC
+options	COMPAT_LINUXKPI
+options	PCI_IOV
+options	PCI_HP
+options	IOMMU
+options	SMP
+options	NETGDB
+options	NETDUMP
+options	DEBUGNET
+options	EKCD
+options	ZSTDIO
+options	GZIO
+options	TCP_HPTS_KTEST
+options	KDTRACE_MIB_SDT
+options	ALT_BREAK_TO_DEBUGGER
+options	VERBOSE_SYSINIT=0
+options	MALLOC_DEBUG_MAXZONES=8
+options	WITNESS_SKIPSPIN
+options	WITNESS
+options	QUEUE_MACRO_DEBUG_TRASH
+options	INVARIANT_SUPPORT
+options	INVARIANTS
+options	DEADLKRES
+options	GDB
+options	FULL_BUF_TRACKING
+options	DDB
+options	BUF_TRACKING
+options	KDB_TRACE
+options	KDB
+options	RCTL
+options	RACCT_DEFAULT_TO_DISABLED
+options	RACCT
+options	INCLUDE_CONFIG_FILE
+options	DDB_CTF
+options	KDTRACE_HOOKS
+options	KDTRACE_FRAME
+options	MAC
+options	CAPABILITIES
+options	CAPABILITY_MODE
+options	AUDIT
+options	HWPMC_HOOKS
+options	KBD_INSTALL_CDEV
+options	PRINTF_BUFR_SIZE=128
+options	_KPOSIX_PRIORITY_SCHEDULING
+options	SYSVSEM
+options	SYSVMSG
+options	SYSVSHM
+options	STACK
+options	KTRACE
+options	SCSI_DELAY=5000
+options	COMPAT_FREEBSD15
+options	COMPAT_FREEBSD14
+options	COMPAT_FREEBSD13
+options	COMPAT_FREEBSD12
+options	COMPAT_FREEBSD11
+options	COMPAT_FREEBSD10
+options	COMPAT_FREEBSD9
+options	COMPAT_FREEBSD7
+options	COMPAT_FREEBSD6
+options	COMPAT_FREEBSD5
+options	COMPAT_FREEBSD4
+options	COMPAT_FREEBSD32
+options	EFIRT
+options	GEOM_LABEL
+options	GEOM_RAID
+options	TMPFS
+options	PSEUDOFS
+options	PROCFS
+options	CD9660
+options	MSDOSFS
+options	NFS_ROOT
+options	NFSLOCKD
+options	NFSD
+options	NFSCL
+options	MD_ROOT
+options	QUOTA
+options	UFS_GJOURNAL
+options	UFS_DIRHASH
+options	UFS_ACL
+options	SOFTUPDATES
+options	FFS
+options	KERN_TLS
+options	SCTP_SUPPORT
+options	TCP_RFC7413
+options	TCP_HHOOK
+options	TCP_BLACKBOX
+options	TCP_OFFLOAD
+options	FIB_ALGO
+options	IPSEC_OFFLOAD
+options	IPSEC_SUPPORT
+options	INET6
+options	INET
+options	VIMAGE
+options	EXTERR_STRINGS
+options	PREEMPTION
+options	NUMA
+options	SCHED_4BSD
+options	SCHED_ULE
+options	NETLINK
+options	CC_CUBIC
+options	GEOM_PART_GPT
+options	GEOM_PART_MBR
+options	GEOM_PART_EBR
+options	GEOM_PART_BSD
+options	EARLY_AP_STARTUP
+device	isa
+device	mem
+device	io
+device	uart_ns8250
+device	cpufreq
+device	acpi
+device	smbios
+device	pci
+device	fdc
+device	ahci
+device	ata
+device	mvs
+device	siis
+device	ahc
+device	ahd
+device	hptiop
+device	isp
+device	mpt
+device	mps
+device	mpr
+device	mpi3mr
+device	sym
+device	isci
+device	ocs_fc
+device	pvscsi
+device	scbus
+device	ch
+device	da
+device	sa
+device	cd
+device	pass
+device	ses
+device	arcmsr
+device	ciss
+device	ips
+device	smartpqi
+device	tws
+device	aac
+device	aacp
+device	aacraid
+device	ida
+device	mfi
+device	mlx
+device	mrsas
+device	nvme
+device	nvd
+device	ufshci
+device	vmd
+device	atkbdc
+device	atkbd
+device	psm
+device	kbdmux
+device	vga
+device	splash
+device	sc
+device	vt
+device	vt_vga
+device	vt_efifb
+device	vt_vbefb
+device	agp
+device	cbb
+device	cardbus
+device	uart
+device	ppc
+device	ppbus
+device	lpt
+device	ppi
+device	puc
+device	mdio
+device	iflib
+device	em
+device	igc
+device	ix
+device	ixv
+device	ixl
+device	iavf
+device	ice
+device	vmx
+device	axp
+device	aq
+device	bxe
+device	rge
+device	ti
+device	mlx5
+device	mlxfw
+device	mlx5en
+device	miibus
+device	ae
+device	age
+device	alc
+device	ale
+device	bce
+device	bfe
+device	bge
+device	cas
+device	dc
+device	et
+device	fxp
+device	gem
+device	jme
+device	lge
+device	msk
+device	nfe
+device	nge
+device	re
+device	rl
+device	sge
+device	sis
+device	sk
+device	ste
+device	stge
+device	vge
+device	vr
+device	xl
+device	wlan
+device	wlan_wep
+device	wlan_tkip
+device	wlan_ccmp
+device	wlan_gcmp
+device	wlan_amrr
+device	ath
+device	ath_hal
+device	ath_rate_sample
+device	ipw
+device	iwi
+device	iwn
+device	malo
+device	mwl
+device	ral
+device	wpi
+device	crypto
+device	aesni
+device	loop
+device	ether
+device	vlan
+device	tuntap
+device	md
+device	gif
+device	firmware
+device	xz
+device	bpf
+device	padlock_rng
+device	rdrand_rng
+device	tpm
+device	uhci
+device	ohci
+device	ehci
+device	xhci
+device	usb
+device	usbhid
+device	hkbd
+device	ukbd
+device	umass
+device	sound
+device	snd_cmi
+device	snd_csa
+device	snd_emu10kx
+device	snd_es137x
+device	snd_hda
+device	snd_ich
+device	snd_via8233
+device	mmc
+device	mmcsd
+device	sdhci
+device	virtio
+device	virtio_pci
+device	vtnet
+device	virtio_blk
+device	virtio_scsi
+device	virtio_balloon
+device	kvm_clock
+device	hyperv
+device	xenefi
+device	xenpci
+device	xentimer
+device	netmap
+device	evdev
+device	uinput
+device	hid
+device	hidbus
+device	efidev
+device	efirtc
+
+------------------------------------------------------------------------
+ddb capture buffer
+
+

@@ -1,0 +1,29 @@
+9 traces by function and file (PATH/), 10 traces by line number too (PATH/NUMBER/), 292 VMs, 30 unmasked traces here
+
+1942279790: 1 trace by line, 223 VMs, 5 unmasked
+    2437238077   223 VMs  5 unmasked  panic: prefix ADDR has referencing addresses
+
+99836568: 2 traces by line, 44 VMs, 9 unmasked
+    3842420551    40 VMs  5 unmasked  panic: page fault
+    541887136      4 VMs  4 unmasked  panic: page fault
+
+3977936060: 1 trace by line, 10 VMs, 5 unmasked
+    899540976     10 VMs  5 unmasked  panic: page fault
+
+1204665792: 1 trace by line, 9 VMs, 5 unmasked
+    3236542586     9 VMs  5 unmasked  panic: page fault
+
+262254151: 1 trace by line, 2 VMs, 2 unmasked
+    3286873910     2 VMs  2 unmasked  panic: page fault
+
+236130635: 1 trace by line, 1 VM, 1 unmasked
+    1562764144      1 VM  1 unmasked  panic: /usr/local/poudriere/jails/16current/usr/src/sys/netinet6/in6.c:1455: in6_purgeaddr: Bad link elm ADDR next->prev != elm
+
+4009266984: 1 trace by line, 1 VM, 1 unmasked
+    1967227901      1 VM  1 unmasked  panic: page fault
+
+3443579461: 1 trace by line, 1 VM, 1 unmasked
+    2233360088      1 VM  1 unmasked  panic: general protection fault
+
+3113238366: 1 trace by line, 1 VM, 1 unmasked
+    363428348       1 VM  1 unmasked  panic: page fault
