@@ -1,0 +1,16 @@
+#0   in6ifa_ifpforlinklocal
+#1   nd6_prefix_onlink
+#2   nd6_prefix_offlink
+#3   nd6_prefix_del
+#4   in6_purgeifaddr
+#5   if_purgeaddrs
+#6   if_detach_internal
+#7   if_detach
+#8   lo_clone_destroy
+#9   if_clone_destroyif_flags
+#10  if_clone_destroyif
+#11  if_clone_destroy
+#12  ifioctl
+#13  fo_ioctl
+#14  kern_ioctl
+#15  user_ioctl

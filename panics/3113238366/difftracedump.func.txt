@@ -1,0 +1,7 @@
+#0   sched_ule_switch
+#1   mi_switch
+#2   sleepq_switch
+#3   sleepq_wait
+#4   _sleep
+#5   mi_startup
+#6   btext

@@ -1,0 +1,15 @@
+#0   witness_checkorder
+#1   __mtx_lock_flags
+#2   lltable_delete_addr
+#3   nd6_rem_ifa_lle
+#4   in6_unlink_ifa
+#5   in6_update_ifa
+#6   in6_ifattach_linklocal
+#7   in6_ifattach
+#8   in6_if_up
+#9   if_up
+#10  ifhwioctl
+#11  ifioctl
+#12  fo_ioctl
+#13  kern_ioctl
+#14  user_ioctl

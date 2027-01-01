@@ -1,0 +1,13 @@
+#0   in6_purgeaddr
+#1   in6_purgeifaddr
+#2   if_purgeaddrs
+#3   if_detach_internal
+#4   if_detach
+#5   lo_clone_destroy
+#6   if_clone_destroyif_flags
+#7   if_clone_destroyif
+#8   if_clone_destroy
+#9   ifioctl
+#10  fo_ioctl
+#11  kern_ioctl
+#12  user_ioctl

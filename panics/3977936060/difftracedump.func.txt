@@ -1,0 +1,11 @@
+#0   in6_unlink_ifa
+#1   in6_update_ifa
+#2   in6_ifattach_linklocal
+#3   in6_ifattach
+#4   in6_if_up
+#5   if_up
+#6   ifhwioctl
+#7   ifioctl
+#8   fo_ioctl
+#9   kern_ioctl
+#10  user_ioctl

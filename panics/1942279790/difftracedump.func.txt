@@ -1,0 +1,14 @@
+#0   nd6_prefix_del
+#1   nd6_purge
+#2   _in6_ifdetach
+#3   in6_ifdeparture
+#4   if_detach_internal
+#5   if_detach
+#6   lo_clone_destroy
+#7   if_clone_destroyif_flags
+#8   if_clone_destroyif
+#9   if_clone_destroy
+#10  ifioctl
+#11  fo_ioctl
+#12  kern_ioctl
+#13  user_ioctl
